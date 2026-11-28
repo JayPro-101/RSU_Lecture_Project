@@ -95,12 +95,103 @@ export function NotificationsPage() {
 }
 
 export function ProfilePage() {
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
+  const [displayName, setDisplayName] = useState(user?.displayName || '');
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+  const [profile, setProfile] = useState(user);
+
+  useEffect(() => {
+    let active = true;
+
+    usersService.getMyProfile()
+      .then((currentProfile) => {
+        if (!active) return;
+        setProfile(currentProfile);
+        setDisplayName(currentProfile.displayName);
+      })
+      .catch((err: unknown) => {
+        if (active) {
+          setError(err instanceof Error ? err.message : 'Unable to load your profile.');
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function saveProfile(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError('');
+    setSuccess('');
+
+    const normalizedName = displayName.trim();
+    if (normalizedName.length < 2 || normalizedName.length > 60) {
+      setError('Display name must be between 2 and 60 characters.');
+      return;
+    }
+
+    setSaving(true);
+    try {
+      const updated = await usersService.updateMyProfile({ displayName: normalizedName });
+      setProfile(updated);
+      setDisplayName(updated.displayName);
+      setSuccess('Your profile has been updated.');
+      void refreshUser().catch(() => undefined);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to update your profile.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
   return <div className="portal-page">
-    <PageHeader title="My profile" description="Your account identity and university portal access." />
-    <div className="portal-profile-hero"><div className="portal-avatar">{(user?.displayName || 'S').slice(0,1).toUpperCase()}</div><div><h2>{user?.displayName || 'Student account'}</h2><p>{user?.email}</p><span className="portal-status"><CheckCircle2 size={14} /> {user?.accountStatus?.replaceAll('_',' ') || 'Account status unavailable'}</span></div></div>
-    <div className="portal-two-col"><Card><h2 className="portal-card-title">Account information</h2><div className="portal-detail-list"><div><span>Display name</span><strong>{user?.displayName || '—'}</strong></div><div><span>University email</span><strong>{user?.email || '—'}</strong></div><div><span>Account role</span><strong>{user?.role?.replaceAll('_',' ') || '—'}</strong></div><div><span>Account created</span><strong>{user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : '—'}</strong></div></div></Card><Card><h2 className="portal-card-title">Academic information</h2><EmptyPanel icon={BookOpen} title="Academic profile not linked" description="Matric number, faculty, department and level require an academic profile service. They are not inferred from your email." /></Card></div>
-    <PageNotice>Profile editing, matriculation verification and academic-role evidence are not available in the current backend.</PageNotice>
+    <PageHeader title="My profile" description="Manage the account details currently supported by the university portal." />
+    <div className="portal-profile-hero">
+      <div className="portal-avatar">{(profile?.displayName || 'S').slice(0, 1).toUpperCase()}</div>
+      <div>
+        <h2>{profile?.displayName || 'Student account'}</h2>
+        <p>{profile?.email || user?.email || 'Email unavailable'}</p>
+        <span className="portal-status"><CheckCircle2 size={14} /> {profile?.accountStatus?.replaceAll('_', ' ') || 'Account status unavailable'}</span>
+      </div>
+    </div>
+    <div className="portal-two-col">
+      <Card>
+        <h2 className="portal-card-title">Account information</h2>
+        {loading ? <div className="portal-loading-line" role="status">Loading your account details…</div> : <>
+          {error && <div className="portal-inline-feedback portal-inline-feedback--error" role="alert">{error}</div>}
+          {success && <div className="portal-inline-feedback portal-inline-feedback--success" role="status">{success}</div>}
+          <form className="portal-form portal-profile-edit" onSubmit={saveProfile}>
+            <label>Display name
+              <input value={displayName} onChange={event => setDisplayName(event.target.value)} minLength={2} maxLength={60} required />
+            </label>
+            <label>Email address
+              <input value={profile?.email || ''} readOnly aria-readonly="true" />
+            </label>
+            <div className="portal-detail-list">
+              <div><span>Account role</span><strong>{profile?.role?.replaceAll('_', ' ') || '—'}</strong></div>
+              <div><span>Account status</span><strong>{profile?.accountStatus?.replaceAll('_', ' ') || '—'}</strong></div>
+              <div><span>Email verified</span><strong>{profile?.emailVerifiedAt ? new Date(profile.emailVerifiedAt).toLocaleDateString() : 'Not verified'}</strong></div>
+              <div><span>Account created</span><strong>{profile?.createdAt ? new Date(profile.createdAt).toLocaleDateString() : '—'}</strong></div>
+            </div>
+            <button className="portal-button" type="submit" disabled={saving || displayName.trim() === (profile?.displayName || '')}>
+              {saving ? 'Saving…' : 'Save profile'}
+            </button>
+          </form>
+        </>}
+      </Card>
+      <Card>
+        <h2 className="portal-card-title">Academic information</h2>
+        <EmptyPanel icon={BookOpen} title="Academic profile not linked" description="Matric number, faculty, department, level and academic year are not part of the current user-profile API. They need an academic identity endpoint before this section can be connected." />
+      </Card>
+    </div>
+    <PageNotice>The profile connector uses the existing GET /users/me and PATCH /users/me endpoints. Only the display name can currently be edited; email and academic identity remain read-only/unavailable.</PageNotice>
   </div>;
 }
 
