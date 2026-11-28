@@ -95,7 +95,7 @@ Account statuses: `PENDING_VERIFICATION`, `ACTIVE`, `SUSPENDED`, `DEACTIVATED`.
 | Profile read/update | Uses `GET /users/me` and `PATCH /users/me` | Connected; only display name editable |
 | Timetable / lectures | UI controls and date/status filters | No backend module or endpoint found |
 | Verified updates / update detail | Student verified-updates feed screen and reviewer published-updates placeholder exist | No backend publication feed or update-detail endpoint found |
-| Course and venue search | Dedicated search screen and dashboard search navigation exist; results remain empty until data API exists | No backend academic directory/search endpoint found |
+| Course and venue search | Dedicated SCOPE search screen, category controls, dashboard search navigation and URL query handoff exist; results remain empty until data API exists | No backend academic directory/search endpoint found |
 | Venue directory / availability | UI only | No backend module or endpoint found |
 | Report creation / evidence upload | Local preview only | No report API or storage integration found |
 | My reports / report history | UI only | No report API found |
@@ -200,7 +200,7 @@ This visual audit reviewed all 78 pages of the PDF. “Partial” means the rout
 | 11 | Student home dashboard | Partial: green theme, summary, verified-change area and navigation exist; timetable/report data are empty states |
 | 12–13 | Verified update feed and update-card variants | Dedicated student feed screen and filters exist; update cards/data remain unavailable without publication API |
 | 14 | Full lecture-update detail | Not implemented; no update-detail endpoint |
-| 15–16 | Course/venue search and filter sheet | Dedicated academic search screen and lecture filter controls exist; result cards and filter sheet still need visual completion and an academic directory API |
+| 15–16 | Course/venue search and filter sheet | Dedicated academic search screen with course/lecturer/venue categories and query handoff exists; reference result cards and full filter sheet remain pending an academic directory API |
 | 17 | Daily/weekly lecture timetable | Partial: date strip, day/week selector and status filters exist; lecture cards require timetable API |
 | 18 | Report overview / how it works | Implemented as a close structural overview with unavailable live metrics |
 | 19–23 | Three-step report wizard, evidence, final review and submission receipt | Three-step frontend wizard now exists; evidence is local-only and final action prepares a preview, not a submission |
@@ -210,7 +210,7 @@ This visual audit reviewed all 78 pages of the PDF. “Partial” means the rout
 | 33 | Academic integrity / publication splash | Not implemented as a dedicated screen |
 | 34–35 | Reviewer dashboard and review queue | Routes exist as structural placeholders; no live queue, conflict detection, reviewer metrics or actions |
 
-The mobile bottom navigation already follows the reference's five student destinations. Desktop navigation now includes dedicated Find a Class and Verified Updates destinations. The dashboard search opens the dedicated academic search route, and the dashboard verified-change panel links to the student update feed. The remaining work is primarily screen-level visual parity and the backend-dependent data/actions listed above.
+The mobile bottom navigation already follows the reference's five student destinations. Desktop navigation now includes dedicated Find a Class and Verified Updates destinations. The dashboard search opens the dedicated academic search route and carries the entered query in the URL. The dashboard verified-change panel links to the student update feed. Sidebar and topbar accent colors have been aligned with the SCOPE forest-green/mint palette. The remaining work is primarily screen-level visual parity and the backend-dependent data/actions listed above.
 
 The remaining reference pages are mapped below. This is a coverage audit, not a claim that the current frontend reproduces every screen.
 
