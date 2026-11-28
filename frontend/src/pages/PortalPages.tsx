@@ -1,5 +1,5 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import {
   CalendarDays, MapPin, FileText, Bell, Settings, Search,
   Plus, Clock3, ShieldCheck, ClipboardCheck, Users, Filter,
@@ -34,7 +34,8 @@ function SearchBar({ value, onChange, placeholder }: {
 }
 
 export function LecturesPage() {
-  const [query, setQuery] = useState('');
+  const [searchParams] = useSearchParams();
+  const [query, setQuery] = useState(searchParams.get('query') || '');
   const [view, setView] = useState<'day' | 'week'>('day');
   const [selectedOffset, setSelectedOffset] = useState(0);
   const [status, setStatus] = useState('all');
