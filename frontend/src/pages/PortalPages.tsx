@@ -4,7 +4,7 @@ import {
   CalendarDays, MapPin, FileText, Bell, Settings, Search,
   Plus, Clock3, ShieldCheck, ClipboardCheck, Users, Filter, ArrowUpRight,
   AlertCircle, CheckCircle2, WifiOff, SlidersHorizontal,
-  ChevronRight, UploadCloud, BookOpen, Building2, LockKeyhole
+  ChevronRight, UploadCloud, BookOpen, Building2, LockKeyhole, CircleHelp
 } from 'lucide-react';
 import { useAuth } from '../services/auth-context';
 import PageHeader from '../components/PageHeader';
@@ -80,7 +80,7 @@ export function ReportsPage() {
         <div className="portal-upload-placeholder"><UploadCloud size={20} /><div><strong>Supporting evidence</strong><span>Evidence upload will be enabled with the file-storage service.</span></div><span className="portal-coming-soon">Coming later</span></div>
         <div className="portal-form-actions"><span><ShieldCheck size={16} /> Reports are checked before publication.</span><button className="portal-button" type="submit"><FileText size={17} /> Preview report</button></div>
       </form>}
-    </Card>
+    </Card>}
   </div>;
 }
 
