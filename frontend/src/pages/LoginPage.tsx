@@ -14,7 +14,6 @@ const LoginPage = () => {
   const [portal, setPortal] = useState<PortalChoice>('student');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [remember, setRemember] = useState(true);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -97,7 +96,7 @@ const LoginPage = () => {
           />
 
           <div className="login-options">
-            <label><input type="checkbox" checked={remember} onChange={event => setRemember(event.target.checked)} /> Keep me signed in</label>
+            <span>Secure university account sign-in</span>
             <Link to="/forgot-password">Forgot password?</Link>
           </div>
 
