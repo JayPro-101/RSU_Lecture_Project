@@ -104,6 +104,38 @@ export function VenuesPage() {
 }
 
 export function ReportsPage() {
+  return <div className="portal-page scope-report-hub">
+    <PageHeader title="Report a change" description="Help keep the RSU timetable accurate by reporting a change for verification." />
+    <div className="scope-report-hero">
+      <div className="scope-report-hero__avatars"><span>RS</span><span>CR</span><span>SU</span></div>
+      <div><strong>Backed by faculty course representatives</strong><p>Reports are reviewed before any change is published to students.</p></div>
+      <ShieldCheck size={23} />
+    </div>
+    <Card className="scope-report-search">
+      <h2>Which lecture changed?</h2>
+      <SearchBar value="" onChange={() => undefined} placeholder="Search course code" />
+      <p>Start by identifying the course. You can add the details and supporting proof in the next step.</p>
+    </Card>
+    <Card className="scope-report-steps">
+      <h2>How it works</h2>
+      <ol>
+        <li><span>1</span><div><strong>Pick what changed</strong><p>Choose the lecture and type of change you noticed.</p></div></li>
+        <li><span>2</span><div><strong>Add details and proof</strong><p>Describe the change and attach supporting evidence when uploads are enabled.</p></div></li>
+        <li><span>3</span><div><strong>Faculty review</strong><p>Course representatives and authorised faculty reviewers verify the report.</p></div></li>
+      </ol>
+    </Card>
+    <div className="scope-report-warning"><ShieldCheck size={18} /><p><strong>Before you report</strong><br />Reports must be verified before appearing in public lecture feeds.</p></div>
+    <Card className="scope-report-impact">
+      <div><h2>Campus impact</h2><span>Live RSU feed unavailable</span></div>
+      <div className="scope-report-impact__metrics"><div><strong>—</strong><span>Verified this week</span></div><div><strong>—</strong><span>Average review time</span></div><div><strong>—</strong><span>Reports submitted</span></div></div>
+    </Card>
+    <Link className="portal-button scope-report-start" to="/reports/new">Start a report <ChevronRight size={17} /></Link>
+    <Link className="scope-report-history-link" to="/my-reports"><ClipboardCheck size={15} /> My reports</Link>
+    <PageNotice>Report creation is currently a frontend preview. Submission, evidence storage and review require backend services.</PageNotice>
+  </div>;
+}
+
+export function ReportCreatePage() {
   const [tab, setTab] = useState<'new' | 'mine'>('new');
   const [kind, setKind] = useState('VENUE_CHANGE');
   const [course, setCourse] = useState('');
@@ -113,7 +145,7 @@ export function ReportsPage() {
   const [preview, setPreview] = useState(false);
   function prepare(e: FormEvent) { e.preventDefault(); setPreview(true); }
   return <div className="portal-page">
-    <PageHeader title="Lecture reports" description="Report a possible timetable or venue discrepancy for authorised review." actions={<button className="portal-button portal-button--secondary" type="button" onClick={() => setTab(tab === 'new' ? 'mine' : 'new')}><FileText size={17} /> {tab === 'new' ? 'My reports' : 'New report'}</button>} />
+    <PageHeader title="Report a change" description="Provide the information needed for an authorised academic review." actions={<button className="portal-button portal-button--secondary" type="button" onClick={() => setTab(tab === 'new' ? 'mine' : 'new')}><FileText size={17} /> {tab === 'new' ? 'My reports' : 'New report'}</button>} />
     <PageNotice>Reports are not submitted to the university yet. The report API, evidence storage and review workflow still need to be implemented.</PageNotice>
     <div className="portal-tabs"><button className={tab === 'new' ? 'is-active' : ''} onClick={() => setTab('new')}>Create report</button><button className={tab === 'mine' ? 'is-active' : ''} onClick={() => setTab('mine')}>My reports</button></div>
     {tab === 'mine' ? <Card><EmptyPanel icon={ClipboardCheck} title="No report history available" description="Your submitted reports and their review progress will appear here after report services are connected." action={<button className="portal-button" onClick={() => setTab('new')}>Create a report</button>} /></Card> :
