@@ -17,7 +17,7 @@ import {
   VenuesPage,
   ReportsPage,
   ReportCreatePage,
-  MyReportsPage,
+  MyReportsPage,\n  ReportDetailPage,
   PublishedUpdatesPage,
   UpdatesPage,
   NotificationsPage,
@@ -60,7 +60,7 @@ const App = () => (
             <Route path="/venues" element={<VenuesPage />} />
             <Route path="/reports" element={<ReportsPage />} />
             <Route path="/reports/new" element={<ReportCreatePage />} />
-            <Route path="/my-reports" element={<MyReportsPage />} />
+            <Route path="/my-reports" element={<MyReportsPage />} />\n            <Route path="/my-reports/:reportId" element={<ReportDetailPage />} />
             <Route path="/notifications" element={<NotificationsPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/settings" element={<SettingsPage />} />
