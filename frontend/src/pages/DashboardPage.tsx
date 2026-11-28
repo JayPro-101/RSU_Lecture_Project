@@ -1,4 +1,5 @@
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import { useState } from 'react';
 import { useAuth } from '../services/auth-context';
 import {
   Search,
@@ -14,6 +15,14 @@ import '../styles/DashboardPage.css';
 
 const DashboardPage = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
+  const [search, setSearch] = useState('');
+
+  function handleSearch(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const query = search.trim();
+    navigate(query ? `/lectures?query=${encodeURIComponent(query)}` : '/lectures');
+  }
 
   const stats = [
     { label: 'Scheduled', icon: CalendarDays },
@@ -32,11 +41,11 @@ const DashboardPage = () => {
         <span className="scope-term-pill"><span /> Academic term information pending</span>
       </section>
 
-      <label className="scope-search">
+      <form className="scope-search" onSubmit={handleSearch}>
         <Search size={18} />
-        <input aria-label="Search courses or halls" placeholder="Search courses or halls" />
-        <span>⌕</span>
-      </label>
+        <input aria-label="Search courses or halls" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search courses or halls" />
+        <button type="submit" aria-label="Search lectures"><ChevronRight size={17} /></button>
+      </form>
 
       <section className="scope-verified-alert" aria-label="Verified timetable changes">
         <div className="scope-verified-alert__icon"><ShieldCheck size={21} /></div>
@@ -47,6 +56,7 @@ const DashboardPage = () => {
           </div>
           <h2>Official timetable updates will appear here</h2>
           <p>Only changes verified by authorised faculty representatives will be shown.</p>
+          <Link className="scope-verified-alert__link" to="/updates">View verified updates <ChevronRight size={14} /></Link>
         </div>
       </section>
 
