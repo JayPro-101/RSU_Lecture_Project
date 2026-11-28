@@ -21,7 +21,7 @@ const DashboardPage = () => {
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const query = search.trim();
-    navigate(query ? `/lectures?query=${encodeURIComponent(query)}` : '/lectures');
+    navigate(query ? `/search?query=${encodeURIComponent(query)}` : '/search');
   }
 
   const stats = [
