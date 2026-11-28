@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import {
@@ -104,11 +103,11 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
                   role="menuitem"
                   onClick={() => {
                     setProfileOpen(false);
-                    navigate('/settings');
+                    navigate('/profile');
                   }}
                 >
                   <UserRound size={17} />
-                  Account
+                  My profile
                 </button>
 
                 <button
