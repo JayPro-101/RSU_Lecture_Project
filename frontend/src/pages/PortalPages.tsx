@@ -2,7 +2,7 @@ import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode }
 import { Link, useParams, useSearchParams } from 'react-router';
 import {
   CalendarDays, MapPin, FileText, Bell, Settings, Search,
-  Plus, Clock3, ShieldCheck, ClipboardCheck, Users, Filter,
+  Plus, Clock3, ShieldCheck, ClipboardCheck, Users, Filter, MessageSquare,
   AlertCircle, CheckCircle2, WifiOff,
   ChevronRight, UploadCloud, BookOpen, Building2, LockKeyhole, CircleHelp
 } from 'lucide-react';
@@ -404,9 +404,47 @@ export function ReportDetailPage() {
     </Card>
     <div className="scope-report-detail-grid">
       <Card><h2>Report information</h2><p>Course, change type, affected date, previous and proposed details, description and evidence.</p></Card>
-      <Card><h2>Review activity</h2><p>Assignment, clarification requests, reviewer notes and decision timestamps, once returned by the server.</p></Card>
+      <Card><h2>Review activity</h2><p>Assignment, clarification requests, reviewer notes and decision timestamps, once returned by the server.</p><Link className="portal-text-link" to={`/my-reports/${reportId}/clarification`}>Open clarification centre <ChevronRight size={15} /></Link></Card>
       <Card><h2>Publication record</h2><p>Any approved timetable update and its publication reference, kept separate from report approval.</p></Card>
     </div>
+    <section className="scope-report-outcomes">
+      <h2>Possible review outcomes</h2>
+      <p>These are explanations of the workflow, not the status of this report.</p>
+      <div className="scope-report-outcomes__grid">
+        <div className="scope-report-outcome scope-report-outcome--approved"><CheckCircle2 size={18} /><strong>Approved</strong><span>Review passed. An authorised publisher must still publish the timetable change.</span></div>
+        <div className="scope-report-outcome scope-report-outcome--clarification"><MessageSquare size={18} /><strong>Needs clarification</strong><span>The reviewer needs more information before making a decision.</span></div>
+        <div className="scope-report-outcome scope-report-outcome--rejected"><AlertCircle size={18} /><strong>Not approved</strong><span>The reviewer did not accept the report. The recorded reason should be available to the reporter.</span></div>
+      </div>
+    </section>
+  </div>;
+}
+
+export function ReportClarificationPage() {
+  const { reportId } = useParams();
+  const [reply, setReply] = useState('');
+  const [preview, setPreview] = useState(false);
+
+  return <div className="portal-page scope-report-detail">
+    <PageHeader title="Clarification centre" description="Respond to a reviewer's request for more information about a report." actions={<Link className="portal-button portal-button--secondary" to={`/my-reports/${reportId}`}>Back to report <ChevronRight size={16} /></Link>} />
+    <PageNotice>Clarification requests and replies are not connected to the backend yet. This page cannot confirm that a reviewer has requested information for this report, and it will not send or store a reply.</PageNotice>
+    <Card className="scope-report-detail__identity">
+      <div className="scope-report-detail__icon"><MessageSquare size={21} /></div>
+      <div><span>REPORT IDENTIFIER</span><strong>{reportId || 'Not provided'}</strong><small>Clarification thread has not been loaded</small></div>
+      <span className="portal-coming-soon">Awaiting API</span>
+    </Card>
+    <Card className="scope-clarification-panel">
+      <div className="portal-form-heading"><div className="portal-icon-tile"><MessageSquare size={20} /></div><div><h2>Reviewer request</h2><p>The request, reviewer identity and deadline will appear here when returned by the report service.</p></div></div>
+      <EmptyPanel icon={ClipboardCheck} title="No clarification request loaded" description="There is no server response to display. Do not treat this state as confirmation that a clarification is or is not required." />
+      <label className="scope-clarification-label" htmlFor="scope-clarification-reply">Draft a response</label>
+      <textarea id="scope-clarification-reply" value={reply} maxLength={2000} onChange={event => { setReply(event.target.value); setPreview(false); }} placeholder="Write the additional context or explanation requested by the reviewer..." rows={5} />
+      <div className="scope-clarification-meta"><span>{reply.length}/2000 characters</span><span>Local draft preview only</span></div>
+      <button className="portal-button" type="button" disabled={!reply.trim()} onClick={() => setPreview(true)}>Preview response</button>
+      {preview && <div className="scope-clarification-preview" role="status"><strong>Response preview</strong><p>{reply}</p><small>This text remains in this page only. It has not been sent or saved.</small></div>}
+    </Card>
+    <Card className="scope-clarification-guidance">
+      <h2>Before replying</h2>
+      <ul><li>Answer the reviewer's specific question directly.</li><li>Keep the explanation factual and relevant to the reported timetable change.</li><li>Only provide supporting documents through an official upload flow when it is available.</li></ul>
+    </Card>
   </div>;
 }
 
