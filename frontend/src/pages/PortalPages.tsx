@@ -342,14 +342,42 @@ export function ReportCreatePage() {
 
 export function NotificationsPage() {
   const [filter, setFilter] = useState('all');
-  return <div className="portal-page">
+  const filterLabels: Record<string, string> = { all: 'All notifications', urgent: 'Urgent alerts', reports: 'Report updates' };
+  return <div className="portal-page scope-notifications">
     <PageHeader title="Notifications" description="Important timetable updates and report activity." />
-    <PageNotice>Notifications will populate after the notification service is implemented. Urgent changes will be clearly distinguished from routine updates.</PageNotice>
-    <div className="portal-tabs">{[['all','All notifications'],['urgent','Urgent'],['reports','Report updates']].map(([key,label]) => <button key={key} className={filter === key ? 'is-active' : ''} onClick={() => setFilter(key)}>{label}</button>)}</div>
-    <Card><EmptyPanel icon={Bell} title="You're all caught up" description="There are no notifications to display because your account has not received any notification records yet." /></Card>
+    <PageNotice>The notification service is not connected. No unread count, alert history or delivery result has been loaded from your account.</PageNotice>
+    <div className="portal-tabs">{[['all','All notifications'],['urgent','Urgent'],['reports','Report updates']].map(([key,label]) => <button type="button" key={key} className={filter === key ? 'is-active' : ''} onClick={() => setFilter(key)}>{label}</button>)}</div>
+    <div className="scope-notification-summary"><div><strong>{filterLabels[filter]}</strong><span>Personal notification records unavailable</span></div><span className="portal-coming-soon">Awaiting service</span></div>
+    <Card><EmptyPanel icon={Bell} title="Notification records are not available" description="This does not mean your account has no alerts. Connect the notification API to load urgent timetable changes, report activity and read state." /></Card>
+    <Card className="scope-alert-delivery">
+      <div className="portal-form-heading"><div className="portal-icon-tile"><ShieldCheck size={20} /></div><div><h2>Alert delivery states</h2><p>Delivery indicators the connected service should provide.</p></div></div>
+      <div className="scope-alert-delivery__grid">
+        <div><span className="scope-alert-state scope-alert-state--pending">Pending</span><p>Accepted for processing; no delivery confirmation yet.</p></div>
+        <div><span className="scope-alert-state scope-alert-state--sent">Sent</span><p>Passed to the selected delivery provider.</p></div>
+        <div><span className="scope-alert-state scope-alert-state--delivered">Delivered</span><p>Provider confirmed delivery to the destination.</p></div>
+        <div><span className="scope-alert-state scope-alert-state--failed">Failed</span><p>Provider reported an error; retry or fallback may be offered.</p></div>
+      </div>
+      <p className="scope-alert-delivery__note">These are status definitions only. No real alert is currently being sent, retried or tracked.</p>
+    </Card>
   </div>;
 }
 
+export function NotificationDetailPage() {
+  const { notificationId } = useParams();
+  return <div className="portal-page scope-notification-detail">
+    <PageHeader title="Notification detail" description="Review the full alert, its source and delivery information." actions={<Link className="portal-button portal-button--secondary" to="/notifications"><Bell size={16} /> All notifications</Link>} />
+    <PageNotice>The notification detail API is not connected. A URL identifier does not confirm that a notification exists or belongs to the signed-in user.</PageNotice>
+    <Card>
+      <div className="scope-notification-id"><span>Requested notification ID</span><strong>{notificationId}</strong></div>
+      <EmptyPanel icon={Bell} title="Notification details not loaded" description="The authenticated notification service must confirm ownership before showing the alert title, full message, source, urgency, read state or timestamps." />
+    </Card>
+    <Card className="scope-notification-detail__sections">
+      <h2>Information provided by the future service</h2>
+      <ul><li>Alert title, complete message and urgency classification</li><li>Related lecture, report or published update reference</li><li>Created time, read time and current read state</li><li>Delivery channel, provider result and retry history where supported</li></ul>
+      <p>Mark-as-read and retry controls remain unavailable until authenticated endpoints and server-side ownership checks exist.</p>
+    </Card>
+  </div>;
+}
 export function MyReportsPage() {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('all');
