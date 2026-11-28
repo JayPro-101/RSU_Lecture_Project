@@ -23,8 +23,14 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
 
   const handleLogout = async () => {
     setProfileOpen(false);
-    await logout();
-    navigate('/login', { replace: true });
+
+    try {
+      await logout();
+    } finally {
+      // Local credentials are cleared by AuthProvider even if the API is
+      // unreachable. Always leave the protected area afterwards.
+      navigate('/login', { replace: true });
+    }
   };
 
   return (
