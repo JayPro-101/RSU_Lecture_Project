@@ -7,6 +7,7 @@ import {
   ChevronRight, UploadCloud, BookOpen, Building2, LockKeyhole, CircleHelp
 } from 'lucide-react';
 import { useAuth } from '../services/auth-context';
+import { usersService } from '../services/users.service';
 import PageHeader from '../components/PageHeader';
 import Card from '../components/Card';
 
