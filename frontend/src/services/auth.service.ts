@@ -1,5 +1,4 @@
-
-import { api } from './api';
+import { api, setApiAccessToken } from './api';
 import type { AccountStatus, UserRole } from '../types';
 
 export interface AuthUser {
@@ -31,6 +30,11 @@ interface RefreshData {
 }
 
 let accessToken: string | null = null;
+
+function updateAccessToken(token: string | null): void {
+  accessToken = token;
+  setApiAccessToken(token);
+}
 
 export const authService = {
   getAccessToken(): string | null {
@@ -71,25 +75,27 @@ export const authService = {
       throw new Error('Invalid login response from server.');
     }
 
-    accessToken = response.data.accessToken;
-
+    updateAccessToken(response.data.accessToken);
     return response.data.user;
   },
 
   async refresh(): Promise<string> {
-    const response = await api.post<ApiResponse<RefreshData>>(
-      '/auth/refresh',
-      {}
-    );
+    try {
+      const response = await api.post<ApiResponse<RefreshData>>(
+        '/auth/refresh',
+        {}
+      );
 
-    if (!response.data?.accessToken) {
-      accessToken = null;
-      throw new Error('Session expired. Please log in again.');
+      if (!response.data?.accessToken) {
+        throw new Error('Session expired. Please log in again.');
+      }
+
+      updateAccessToken(response.data.accessToken);
+      return accessToken as string;
+    } catch (error) {
+      updateAccessToken(null);
+      throw error;
     }
-
-    accessToken = response.data.accessToken;
-
-    return accessToken;
   },
 
   async getCurrentUser(): Promise<AuthUser> {
@@ -97,14 +103,7 @@ export const authService = {
       throw new Error('No active access token.');
     }
 
-    const response = await api.get<ApiResponse<AuthUser>>(
-      '/auth/me',
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      }
-    );
+    const response = await api.get<ApiResponse<AuthUser>>('/auth/me');
 
     if (!response.data) {
       throw new Error('Unable to retrieve user profile.');
@@ -136,23 +135,15 @@ export const authService = {
     try {
       await api.post('/auth/logout', {});
     } finally {
-      accessToken = null;
+      updateAccessToken(null);
     }
   },
 
   async logoutAll(): Promise<void> {
     try {
-      await api.post(
-        '/auth/logout-all',
-        {},
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }
-      );
+      await api.post('/auth/logout-all', {});
     } finally {
-      accessToken = null;
+      updateAccessToken(null);
     }
   },
 };
