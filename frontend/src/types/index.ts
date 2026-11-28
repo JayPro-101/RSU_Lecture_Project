@@ -6,24 +6,20 @@ export type UserRole =
   | 'PLATFORM_ADMIN';
 
 export type AccountStatus =
+  | 'PENDING_VERIFICATION'
   | 'ACTIVE'
-  | 'PENDING'
   | 'SUSPENDED'
-  | 'DISABLED';
+  | 'DEACTIVATED';
 
 export interface User {
   id: string;
-  firstName: string;
-  lastName: string;
   email: string;
-  matricNumber?: string;
-  department?: string;
-  faculty?: string;
-  level?: number;
+  displayName: string;
   role: UserRole;
-  status: AccountStatus;
-  avatarUrl?: string;
-  createdAt?: string;
+  accountStatus: AccountStatus;
+  emailVerifiedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface AuthResponse {
