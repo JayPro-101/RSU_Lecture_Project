@@ -1,9 +1,9 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import {
-  CalendarDays, MapPin, FileText, Bell, UserRound, Settings, Search,
+  CalendarDays, MapPin, FileText, Bell, Settings, Search,
   Plus, Clock3, ShieldCheck, ClipboardCheck, Users, Filter, ArrowUpRight,
-  AlertCircle, CheckCircle2, CircleHelp, WifiOff, SlidersHorizontal,
+  AlertCircle, CheckCircle2, WifiOff, SlidersHorizontal,
   ChevronRight, UploadCloud, BookOpen, Building2, LockKeyhole
 } from 'lucide-react';
 import { useAuth } from '../services/auth-context';
