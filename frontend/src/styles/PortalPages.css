@@ -5,3 +5,20 @@
 .portal-loading-line{padding:18px 0;color:#718096;font-size:13px}
 .portal-profile-edit{margin-top:8px}
 .portal-profile-edit .portal-detail-list{margin-top:2px}
+
+.scope-date-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.scope-date-strip button{display:flex;min-width:0;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border:1px solid #e0eee4;border-radius:11px;background:#fff;color:#71877a;cursor:pointer}
+.scope-date-strip button>span{font-size:9px;font-weight:650}
+.scope-date-strip button>strong{color:#234433;font-size:17px;line-height:1.1}
+.scope-date-strip button>small{font-size:9px}
+.scope-date-strip button.is-active{border-color:#006341;background:#e5f6eb;color:#006341;box-shadow:inset 0 0 0 1px #006341}
+.scope-date-strip button.is-active>strong{color:#00583a}
+.portal-view-switch{display:flex;flex:none;gap:3px;padding:3px;border-radius:9px;background:#eaf5ed}
+.portal-view-switch button{min-width:50px;padding:7px 10px;border:0;border-radius:7px;background:transparent;color:#708579;font-size:11px;font-weight:650;cursor:pointer}
+.portal-view-switch button.is-active{background:#fff;color:#006341;box-shadow:0 1px 3px #123d2615}
+.scope-lecture-filters{gap:4px;overflow-x:auto;flex-wrap:nowrap}
+.scope-lecture-filters button{flex:none;padding:10px 12px;font-size:11px}
+.scope-lecture-summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.scope-lecture-summary h2{margin:0;color:#183126;font-size:14px}
+.scope-lecture-summary p{margin:4px 0 0;color:#7d9184;font-size:10px}
+@media(max-width:560px){.portal-toolbar{gap:9px}.scope-date-strip{gap:5px}.scope-date-strip button{padding:8px 2px}.scope-date-strip button>span,.scope-date-strip button>small{font-size:8px}}
