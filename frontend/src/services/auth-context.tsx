@@ -14,7 +14,7 @@ interface AuthContextType {
   user: AuthUser | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  login: (email: string, password: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<AuthUser>;
   register: (
     email: string,
     displayName: string,
@@ -67,13 +67,14 @@ export function AuthProvider({ children }: AuthProviderProps) {
     };
   }, [refreshUser]);
 
-  const login = async (email: string, password: string) => {
+  const login = async (email: string, password: string): Promise<AuthUser> => {
     const authenticatedUser = await authService.login({
       email,
       password,
     });
 
     setUser(authenticatedUser);
+    return authenticatedUser;
   };
 
   const register = async (
