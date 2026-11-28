@@ -9,7 +9,6 @@ import {
   MapPin,
   MessageSquareWarning,
   Bell,
-  ArrowRight,
   Clock,
 } from 'lucide-react';
 import '../styles/DashboardPage.css';
@@ -65,7 +64,7 @@ const DashboardPage = () => {
                 <div className={`dashboard-stat-icon ${stat.color}`}>
                   <Icon size={21} />
                 </div>
-                <Badge variant="neutral">Overview</Badge>
+                <Badge variant="default">Overview</Badge>
               </div>
 
               <div className="dashboard-stat-value">{stat.value}</div>
@@ -87,7 +86,7 @@ const DashboardPage = () => {
           </div>
 
           <EmptyState
-            icon={CalendarDays}
+            icon={<CalendarDays size={30} />}
             title="No lectures available"
             description="Your upcoming lecture schedule will appear here."
           />
@@ -103,7 +102,7 @@ const DashboardPage = () => {
           </div>
 
           <EmptyState
-            icon={Bell}
+            icon={<Bell size={30} />}
             title="No recent updates"
             description="Important lecture updates will appear here."
           />
