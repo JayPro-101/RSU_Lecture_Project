@@ -1,5 +1,6 @@
 
 import { NavLink } from 'react-router';
+import { useAuth } from '../services/auth-context';
 import {
   LayoutDashboard,
   CalendarDays,
@@ -8,6 +9,9 @@ import {
   Bell,
   Settings,
   GraduationCap,
+  UserRound,
+  ShieldCheck,
+  Users,
   X,
 } from 'lucide-react';
 
