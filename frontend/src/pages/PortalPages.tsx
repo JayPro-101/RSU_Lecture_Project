@@ -74,6 +74,22 @@ export function LecturesPage() {
       weekday: offset === 0 ? 'Today' : date.toLocaleDateString('en', { weekday: 'short' }),
       day: date.getDate(),
       month: date.toLocaleDateString('en', { month: 'short' }),
+      fullDate: date.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
+    };
+  });
+  const selectedDate = new Date();
+  selectedDate.setDate(selectedDate.getDate() + selectedOffset);
+  const weekStart = new Date(selectedDate);
+  weekStart.setDate(selectedDate.getDate() - ((selectedDate.getDay() + 6) % 7));
+  const weekDates = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(weekStart);
+    date.setDate(weekStart.getDate() + index);
+    return {
+      key: date.toISOString().slice(0, 10),
+      weekday: date.toLocaleDateString('en', { weekday: 'short' }),
+      day: date.getDate(),
+      isSelected: date.toDateString() === selectedDate.toDateString(),
+      isToday: date.toDateString() === new Date().toDateString(),
     };
   });
 
@@ -100,11 +116,15 @@ export function LecturesPage() {
       ].map(([key, label]) => <button key={key} type="button" className={status === key ? 'is-active' : ''} onClick={() => setStatus(key)}>{label}</button>)}
     </div>
     <div className="scope-lecture-summary">
-      <div><h2>{view === 'day' ? 'Selected day' : 'Week overview'}</h2><p>{selectedOffset === 0 ? 'Today' : selectedOffset < 0 ? 'Previous day' : 'Upcoming day'} · {status === 'all' ? 'All lecture statuses' : labelForLectureStatus(status)}</p></div>
+      <div><h2>{view === 'day' ? dates.find(date => date.offset === selectedOffset)?.fullDate : 'Week of ' + weekStart.toLocaleDateString('en', { day: 'numeric', month: 'short' })}</h2><p>{status === 'all' ? 'All lecture statuses' : labelForLectureStatus(status)}{query.trim() ? ' · Search: ' + query.trim() : ''}</p></div>
       <span className="portal-coming-soon">Timetable feed pending</span>
     </div>
-    <Card><EmptyPanel icon={CalendarDays} title="Your timetable is not connected yet" description={query ? 'Search will return matching lectures when the university timetable service is connected.' : 'Approved lectures, time slots, venues, lecturer details and verified changes will appear here when the timetable API is available.'} action={<Link className="portal-text-link" to="/venues">Browse campus venues <ChevronRight size={16} /></Link>} /></Card>
-    <PageNotice>Schedule filters and date selection are ready in the interface. Live lecture data and search results require the timetable API.</PageNotice>
+    {view === 'week' && <Card className="scope-week-grid" aria-label="Weekly timetable preview">
+      <div className="scope-week-grid__days">{weekDates.map(date => <div key={date.key} className={date.isSelected ? 'is-selected' : ''}><span>{date.weekday}</span><strong>{date.day}</strong>{date.isToday && <small>Today</small>}</div>)}</div>
+      <div className="scope-week-grid__empty"><CalendarDays size={21} /><strong>Weekly schedule awaiting data</strong><span>Lecture cards will appear in their scheduled day and time slots when the timetable API is connected.</span></div>
+    </Card>}
+    {view === 'day' && <Card><EmptyPanel icon={CalendarDays} title="Your timetable is not connected yet" description={query.trim() ? 'Search will return matching lectures when the university timetable service is connected.' : 'Approved lectures, time slots, venues, lecturer details and verified changes will appear here when the timetable API is available.'} action={<Link className="portal-text-link" to="/venues">Browse campus venues <ChevronRight size={16} /></Link>} /></Card>}
+    <PageNotice>Dates, day/week switching and status filters are interactive. Live lecture records and search results require the timetable API; this preview does not invent class times or venues.</PageNotice>
   </div>;
 }
 
