@@ -1,5 +1,28 @@
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* Application and global styles */
+@import './App.css';
+@import './Unauthorized.css';
+@import './LoadingScreen.css';
+@import './Toast.css';
+@import './Button.css';
+@import './Input.css';
+@import './Modal.css';
+@import './Avatar.css';
+@import './Badge.css';
+@import './EmptyState.css';
+@import './PageHeader.css';
+@import './Sidebar.css';
+@import './Topbar.css';
+@import './DashboardLayout.css';
+@import './Card.css';
+@import './DashboardPage.css';
+@import './LoginPage.css';
+@import './RegisterPage.css';
+@import './VerifyEmailPage.css';
+@import './ResendVerificationPage.css';
+@import './ForgotPasswordPage.css';
+@import './ResetPasswordPage.css';
 
 :root {
   font-family: 'DM Sans', sans-serif;
