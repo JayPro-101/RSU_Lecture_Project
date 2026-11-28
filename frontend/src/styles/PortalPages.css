@@ -163,3 +163,29 @@
 .scope-report-detail-grid h2{margin:0 0 8px;color:#244c37;font-size:12px}
 .scope-report-detail-grid p{margin:0;color:#7b9083;font-size:10px;line-height:1.6}
 @media(max-width:650px){.scope-report-status-guide,.scope-report-detail-grid{grid-template-columns:1fr}.scope-report-detail__identity{align-items:flex-start;flex-wrap:wrap}.scope-report-detail__identity>.portal-coming-soon{margin-left:57px}}
+
+
+/* Student clarification response preview */
+.scope-report-outcomes{display:flex;flex-direction:column;gap:12px}
+.scope-report-outcomes>h2,.scope-clarification-guidance h2{margin:0;color:#183126;font-size:14px}
+.scope-report-outcomes>p{margin:-6px 0 0;color:#7b9083;font-size:10px}
+.scope-report-outcomes__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.scope-report-outcome{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border:1px solid #e4ebe6;border-radius:12px;background:#fff}
+.scope-report-outcome strong{color:#294c38;font-size:12px}
+.scope-report-outcome span{color:#7b9083;font-size:10px;line-height:1.55}
+.scope-report-outcome--approved>svg{color:#16865c}
+.scope-report-outcome--clarification>svg{color:#b47b1c}
+.scope-report-outcome--rejected>svg{color:#b64b54}
+.scope-clarification-panel{display:flex;flex-direction:column;gap:13px}
+.scope-clarification-panel .portal-form-heading{margin-bottom:0}
+.scope-clarification-panel .portal-empty{min-height:180px;padding:22px 14px}
+.scope-clarification-label{color:#294c38;font-size:12px;font-weight:700}
+.scope-clarification-panel textarea{width:100%;min-height:120px;padding:12px;border:1px solid #dce8df;border-radius:10px;outline:none;resize:vertical;color:#183126;font:inherit;font-size:12px;line-height:1.6}
+.scope-clarification-panel textarea:focus{border-color:#5b9b78;box-shadow:0 0 0 3px #00634114}
+.scope-clarification-meta{display:flex;justify-content:space-between;gap:10px;color:#7b9083;font-size:10px}
+.scope-clarification-preview{padding:14px;border:1px solid #ccebd7;border-radius:11px;background:#f3fbf5}
+.scope-clarification-preview strong{color:#176b49;font-size:12px}
+.scope-clarification-preview p{margin:8px 0;color:#294c38;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.scope-clarification-preview small{color:#6c8878;font-size:10px}
+.scope-clarification-guidance ul{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding-left:19px;color:#6c8878;font-size:11px;line-height:1.55}
+@media(max-width:650px){.scope-report-outcomes__grid{grid-template-columns:1fr}}
