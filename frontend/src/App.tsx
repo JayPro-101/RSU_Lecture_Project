@@ -13,6 +13,7 @@ import ResetPasswordPage from './pages/ResetPasswordPage';
 import DashboardPage from './pages/DashboardPage';
 import {
   LecturesPage,
+  SearchPage,
   VenuesPage,
   ReportsPage,
   ReportCreatePage,
@@ -54,6 +55,7 @@ const App = () => (
           <Route element={<DashboardLayout />}>
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/lectures" element={<LecturesPage />} />
+            <Route path="/search" element={<SearchPage />} />
             <Route path="/updates" element={<UpdatesPage />} />
             <Route path="/venues" element={<VenuesPage />} />
             <Route path="/reports" element={<ReportsPage />} />
