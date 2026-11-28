@@ -1,16 +1,13 @@
 
 import { api } from './api';
+import type { AccountStatus, UserRole } from '../types';
 
 export interface AuthUser {
   id: string;
   email: string;
   displayName: string;
-  role:
-    | 'STUDENT'
-    | 'STUDENT_MODERATOR'
-    | 'ACADEMIC_REPRESENTATIVE'
-    | 'PLATFORM_ADMIN';
-  accountStatus: string;
+  role: UserRole;
+  accountStatus: AccountStatus;
   emailVerifiedAt: string | null;
   createdAt: string;
   updatedAt: string;
