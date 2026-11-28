@@ -10,7 +10,7 @@ type PortalChoice = 'student' | 'reviewer';
 
 const LoginPage = () => {
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login, logout } = useAuth();
   const [portal, setPortal] = useState<PortalChoice>('student');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -24,14 +24,25 @@ const LoginPage = () => {
 
     try {
       const authenticatedUser = await login(email.trim(), password);
-      const isReviewer = ['STUDENT_MODERATOR', 'ACADEMIC_REPRESENTATIVE', 'PLATFORM_ADMIN'].includes(authenticatedUser.role);
+      const isReviewer = [
+        'STUDENT_MODERATOR',
+        'ACADEMIC_REPRESENTATIVE',
+        'PLATFORM_ADMIN',
+      ].includes(authenticatedUser.role);
 
       if (portal === 'reviewer' && !isReviewer) {
-        setError('This account does not have faculty reviewer access. Sign in through the student portal or contact an administrator.');
+        // Do not leave a student session active after a reviewer-portal
+        // sign-in attempt has been rejected.
+        await logout();
+        setError(
+          'This account does not have faculty reviewer access. Sign in through the student portal or contact an administrator.'
+        );
         return;
       }
 
-      navigate(isReviewer ? '/reviewer' : '/dashboard', { replace: true });
+      navigate(portal === 'reviewer' ? '/reviewer' : '/dashboard', {
+        replace: true,
+      });
     } catch (err) {
       setError(
         err instanceof Error
