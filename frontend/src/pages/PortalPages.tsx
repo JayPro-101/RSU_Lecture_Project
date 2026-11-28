@@ -119,7 +119,7 @@ export function LecturesPage() {
       <div><h2>{view === 'day' ? dates.find(date => date.offset === selectedOffset)?.fullDate : 'Week of ' + weekStart.toLocaleDateString('en', { day: 'numeric', month: 'short' })}</h2><p>{status === 'all' ? 'All lecture statuses' : labelForLectureStatus(status)}{query.trim() ? ' · Search: ' + query.trim() : ''}</p></div>
       <span className="portal-coming-soon">Timetable feed pending</span>
     </div>
-    {view === 'week' && <Card className="scope-week-grid" aria-label="Weekly timetable preview">
+    {view === 'week' && <Card className="scope-week-grid">
       <div className="scope-week-grid__days">{weekDates.map(date => <div key={date.key} className={date.isSelected ? 'is-selected' : ''}><span>{date.weekday}</span><strong>{date.day}</strong>{date.isToday && <small>Today</small>}</div>)}</div>
       <div className="scope-week-grid__empty"><CalendarDays size={21} /><strong>Weekly schedule awaiting data</strong><span>Lecture cards will appear in their scheduled day and time slots when the timetable API is connected.</span></div>
     </Card>}
