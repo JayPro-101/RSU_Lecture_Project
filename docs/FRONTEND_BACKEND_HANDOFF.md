@@ -187,7 +187,7 @@ These are frontend implementation tasks unless they require new backend fields/e
 
 ## 8. SCOPE screen-by-screen parity audit (PDF pages 1–35)
 
-This first visual pass reviewed the first 35 pages of the 78-page PDF. “Partial” means the route or interaction exists but the current screen is not yet a complete visual/functional match.
+This visual audit reviewed all 78 pages of the PDF. “Partial” means the route or interaction exists but the current screen is not yet a complete visual/functional match.
 
 | SCOPE PDF page(s) | Reference screen | Current frontend state |
 |---|---|---|
@@ -212,4 +212,43 @@ This first visual pass reviewed the first 35 pages of the 78-page PDF. “Partia
 
 The mobile bottom navigation already follows the reference's five student destinations. The remaining work is primarily screen-level visual parity and the backend-dependent data/actions listed above.
 
-The visual parity audit is not yet complete for PDF pages 36–78. Review those pages before declaring the entire reference reproduced.
+The remaining reference pages are mapped below. This is a coverage audit, not a claim that the current frontend reproduces every screen.
+
+
+### Additional reference screens (PDF pages 36–78)
+
+| SCOPE PDF page(s) | Reference screen | Current frontend state |
+|---|---|---|
+| 36–41 | Reviewer report inspection, source verification, publish/reject/clarification actions and decision receipt | Review detail route is a disabled form placeholder; no report/reviewer endpoints, audit signing or publication action |
+| 42–45 | Published update administration, update detail, emergency retraction and retraction receipt | Not implemented; no publication/retraction backend |
+| 46, 58 | Notification center with urgent, verification, clarification, reversal and digest alerts | Notifications page is an empty-state placeholder; no notification service |
+| 47, 61 | Security settings, password change, 2FA, device/session management | Settings page is a UI preview; only logout-all exists in the current auth API; no password-change, 2FA or device-session listing endpoints |
+| 48, 59 | Full notification / urgent update detail with directions and delivery state | Not implemented as a detail route |
+| 49, 60 | Help, verification explanation, FAQs and student feedback form | Not implemented |
+| 50, 57 | Offline timetable/drafts, network sync, data saver, appearance and accessibility preferences | Settings contains appearance controls only as non-persisted UI; no offline storage/sync implementation |
+| 51, 56 | Full student profile editing, photo, phone verification, academic identity and rep role evidence | Profile supports display-name read/update only; other fields and uploads are not in the backend User DTO |
+| 52, 55 | Notification channel and per-course alert preferences, quiet hours and emergency override | Not implemented; no preferences API |
+| 53–54 | Contributor reputation, course enrolment, profile dashboard and settings navigation | Not implemented; no reputation/course-enrolment APIs |
+| 62 | Branded 404 / registry search fallback | Generic 404 route exists; no registry search links/data |
+| 63 | Senate reviewer-access administration and reviewer directory | Admin route is a placeholder; backend has reviewer assignment data model but no reviewer administration controller/module |
+| 64 | Published feed empty state with official timetable fallback | Not implemented as a distinct published-feed empty state |
+| 65 | Backend/system error screen with trace reference and retry | Generic errors only; no dedicated system error route |
+| 66 | My reports zero-state and verification explainer | My reports has a basic empty state; visual details and report actions remain incomplete |
+| 67 | Student-facing restricted-access explanation | Unauthorized route exists; needs reference-specific content and access request flow |
+| 68 | Registry sync/loading state | Not implemented as a dedicated sync state |
+| 69 | Search no-results state with suggestions | Search empty state and suggestions are not implemented |
+| 70 | Offline connection-lost screen and saved timetable access | Not implemented |
+| 71 | Reviewer queue empty-state / no pending reviews | Reviewer queue has a basic placeholder; no real queue state |
+| 72 | Report correction / validation errors | Not implemented; no report draft/update API |
+| 73 | Session timeout and re-authentication | No dedicated timeout screen or inactivity handling |
+| 74 | Venue clash warning with alternative venues / time suggestions | Not implemented; no venue booking/conflict API |
+| 75 | Duplicate report detection and follow-existing-report flow | Not implemented; no duplicate detection/report association API |
+| 76 | AI verification unavailable / manual review fallback | Not implemented; no AI verification service. Human reviewer remains the required authority |
+| 77 | Encrypted offline report draft and automatic sync | Not implemented; do not claim AES encryption or automatic offline upload |
+| 78 | Alert-delivery failure and retry/fallback channels | Not implemented; no push/SMS delivery service or delivery-status API |
+
+### Scope and security claims that must not be implied
+
+The PDF contains advanced concepts such as cryptographic publication ledgers, hardware-backed reviewer credentials, biometric login, geofenced evidence, AI document checks, SMS/push broadcast, offline AES-encrypted drafts and automated sync. These are design references only. The current backend source does not implement these systems. Do not display them as operational or promise them to users until the backend/security architecture, providers, threat model and tests exist.
+
+The current backend Prisma schema includes a `ReviewerAssignment` model, but the application module currently imports no reviewer-management, report, timetable, venue, notification or publication module. A data model alone is not a working API.
