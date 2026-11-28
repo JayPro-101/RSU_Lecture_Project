@@ -23,6 +23,7 @@ import {
   PublishedUpdatesPage,
   UpdatesPage,
   NotificationsPage,
+  NotificationDetailPage,
   ProfilePage,
   SettingsPage,
   ReviewerDashboardPage,
@@ -66,6 +67,7 @@ const App = () => (
             <Route path="/my-reports/:reportId" element={<ReportDetailPage />} />
             <Route path="/my-reports/:reportId/clarification" element={<ReportClarificationPage />} />
             <Route path="/notifications" element={<NotificationsPage />} />
+            <Route path="/notifications/:notificationId" element={<NotificationDetailPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/unauthorized" element={<UnauthorizedPage />} />
