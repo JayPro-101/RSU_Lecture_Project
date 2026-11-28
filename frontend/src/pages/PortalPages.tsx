@@ -36,13 +36,59 @@ function SearchBar({ value, onChange, placeholder }: {
 export function LecturesPage() {
   const [query, setQuery] = useState('');
   const [view, setView] = useState<'day' | 'week'>('day');
+  const [selectedOffset, setSelectedOffset] = useState(0);
+  const [status, setStatus] = useState('all');
+
+  const dates = Array.from({ length: 5 }, (_, index) => {
+    const date = new Date();
+    const offset = index - 1;
+    date.setDate(date.getDate() + offset);
+    return {
+      offset,
+      weekday: offset === 0 ? 'Today' : date.toLocaleDateString('en', { weekday: 'short' }),
+      day: date.getDate(),
+      month: date.toLocaleDateString('en', { month: 'short' }),
+    };
+  });
+
   return <div className="portal-page">
-    <PageHeader title="Lecture schedule" description="Browse your approved timetable and keep track of verified changes." actions={<button className="portal-button" type="button" onClick={() => setView(view === 'day' ? 'week' : 'day')}><CalendarDays size={17} /> {view === 'day' ? 'Week view' : 'Day view'}</button>} />
-    <PageNotice>Lecture schedules will appear here when the timetable API is connected. No sample timetable entries are being presented as official data.</PageNotice>
-    <div className="portal-metrics"><Metric label="Scheduled today" value="—" icon={CalendarDays} detail="Awaiting timetable data" /><Metric label="Verified changes" value="—" icon={CheckCircle2} detail="Awaiting publication feed" /><Metric label="Next lecture" value="—" icon={Clock3} detail="No schedule loaded" /></div>
-    <Card className="portal-toolbar"><SearchBar value={query} onChange={setQuery} placeholder="Search course code, title, lecturer or venue" /><div className="portal-filter-label"><SlidersHorizontal size={16} /> {view === 'day' ? 'Daily schedule' : 'Weekly schedule'}</div></Card>
-    <Card><EmptyPanel icon={CalendarDays} title="Your timetable is not available yet" description={query ? 'No local results can be searched until the timetable data service is connected.' : 'Once the university timetable service is connected, approved lectures, time slots, venues and verified changes will be shown here.'} action={<Link className="portal-text-link" to="/venues">Browse venue directory <ChevronRight size={16} /></Link>} /></Card>
+    <PageHeader title="Lecture schedule" description="Your timetable and verified lecture changes." actions={<Link className="portal-button" to="/reports"><Plus size={16} /> Report a change</Link>} />
+    <div className="scope-date-strip" aria-label="Choose lecture date">
+      {dates.map(date => <button key={date.offset} type="button" className={selectedOffset === date.offset ? 'is-active' : ''} onClick={() => setSelectedOffset(date.offset)}>
+        <span>{date.weekday}</span><strong>{date.day}</strong><small>{date.month}</small>
+      </button>)}
+    </div>
+    <Card className="portal-toolbar">
+      <SearchBar value={query} onChange={setQuery} placeholder="Search course code, lecturer or venue" />
+      <div className="portal-view-switch">
+        <button type="button" className={view === 'day' ? 'is-active' : ''} onClick={() => setView('day')}>Day</button>
+        <button type="button" className={view === 'week' ? 'is-active' : ''} onClick={() => setView('week')}>Week</button>
+      </div>
+    </Card>
+    <div className="portal-tabs scope-lecture-filters">
+      {[
+        ['all', 'All'],
+        ['updated', 'Updated'],
+        ['scheduled', 'On schedule'],
+        ['cancelled', 'Cancelled'],
+      ].map(([key, label]) => <button key={key} type="button" className={status === key ? 'is-active' : ''} onClick={() => setStatus(key)}>{label}</button>)}
+    </div>
+    <div className="scope-lecture-summary">
+      <div><h2>{view === 'day' ? 'Selected day' : 'Week overview'}</h2><p>{selectedOffset === 0 ? 'Today' : selectedOffset < 0 ? 'Previous day' : 'Upcoming day'} · {status === 'all' ? 'All lecture statuses' : labelForLectureStatus(status)}</p></div>
+      <span className="portal-coming-soon">Timetable feed pending</span>
+    </div>
+    <Card><EmptyPanel icon={CalendarDays} title="Your timetable is not connected yet" description={query ? 'Search will return matching lectures when the university timetable service is connected.' : 'Approved lectures, time slots, venues, lecturer details and verified changes will appear here when the timetable API is available.'} action={<Link className="portal-text-link" to="/venues">Browse campus venues <ChevronRight size={16} /></Link>} /></Card>
+    <PageNotice>Schedule filters and date selection are ready in the interface. Live lecture data and search results require the timetable API.</PageNotice>
   </div>;
+}
+
+function labelForLectureStatus(status: string) {
+  switch (status) {
+    case 'updated': return 'Updated lectures';
+    case 'scheduled': return 'On-schedule lectures';
+    case 'cancelled': return 'Cancelled lectures';
+    default: return 'All lecture statuses';
+  }
 }
 
 export function VenuesPage() {
