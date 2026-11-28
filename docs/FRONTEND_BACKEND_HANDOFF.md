@@ -276,3 +276,11 @@ Backend requirements: authenticated report-owner access, reviewer clarification 
 
 
 The clarification reply preview is deliberately client-only and must be replaced with an authenticated submission flow only after the backend contract is agreed. Clarification replies must be scoped to the report owner and a valid open clarification request; the server must validate state transitions and retain the audit trail.
+
+## 12. Student notification centre, detail and delivery-state frontend update
+
+The notification centre now has local category filters, an explicit unavailable-record state and a delivery-state reference for pending, sent, delivered and failed outcomes. These are definitions only; they are not live provider statuses. The page no longer implies that an empty notification list means the student has no alerts.
+
+A protected `/notifications/:notificationId` route now presents the notification identifier and the fields expected from a future authenticated detail endpoint. It does not assume that the identifier exists or belongs to the current user. Read-state changes, delivery retries, timestamps, channel details and notification content remain unavailable until the backend service is implemented.
+
+Backend requirements: authenticated per-user notification list/detail APIs, unread counts, mark-one/all-read operations, provider delivery receipts and retry history where supported, plus a defined realtime transport. Every read/write must enforce notification ownership server-side. Delivery state must distinguish provider acceptance from confirmed delivery; the frontend must not infer successful delivery from a queued or sent event.
