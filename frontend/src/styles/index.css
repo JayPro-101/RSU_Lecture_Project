@@ -96,3 +96,15 @@ svg {
   color: #ffffff;
   background: var(--primary);
 }
+
+:root{
+  --primary:#006341;
+  --primary-dark:#004b32;
+  --text-main:#183126;
+  --text-muted:#71877a;
+  --surface:#ffffff;
+  --background:#effaf2;
+  --border:#dceee3;
+  --success:#138454;
+  --danger:#c84a4a;
+}
