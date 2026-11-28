@@ -259,3 +259,10 @@ The current backend Prisma schema includes a `ReviewerAssignment` model, but the
 The reviewer dashboard now presents the four-stage review workflow without inventing queue metrics or assignments. The queue has functional local search/status controls and a clear-filter action, while explicitly identifying that no server records are loaded. The report-detail screen includes a local review checklist, recommendation selector and notes character count; decision submission remains disabled. Reviewer administration now explains the separate review, publication and platform-administration permission boundaries. These controls are frontend preparation only and do not grant permissions or perform review actions.
 
 Required backend contracts remain unchanged: reviewer-scoped queue retrieval, report/evidence detail, audited recommendation/decision submission, publication permission, reviewer directory, scoped assignment management and platform-admin-only role changes.
+
+
+## 10. Student report history and report detail frontend update
+
+The student report-history screen now includes local search and status-filter controls, an explicit not-loaded state, and a status guide for submitted, in-review, clarification, approved and not-approved stages. The controls are presentation-ready only; they do not query or filter server records. A parameterised `/my-reports/:reportId` detail route now provides a report identifier context and sections for report information, review activity and publication history. It does not infer that the URL identifier exists and does not fabricate report data, evidence, reviewer decisions or timestamps.
+
+Backend work is still required for authenticated, ownership-scoped report listing and detail retrieval, evidence access, status history, clarification exchange and publication references. The server must verify report ownership on every student read; a client route parameter is never an authorization check.
