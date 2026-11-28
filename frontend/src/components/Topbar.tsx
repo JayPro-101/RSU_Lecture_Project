@@ -26,9 +26,9 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
 
     try {
       await logout();
+    } catch {
+      // AuthProvider clears local credentials even when the API is offline.
     } finally {
-      // Local credentials are cleared by AuthProvider even if the API is
-      // unreachable. Always leave the protected area afterwards.
       navigate('/login', { replace: true });
     }
   };
