@@ -35,11 +35,7 @@ const RegisterPage = () => {
     setLoading(true);
 
     try {
-      await register({
-        displayName: displayName.trim(),
-        email: email.trim(),
-        password,
-      });
+      await register(email.trim(), displayName.trim(), password);
 
       navigate('/verify-email', {
         replace: true,
