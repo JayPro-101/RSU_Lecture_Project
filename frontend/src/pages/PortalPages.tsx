@@ -137,29 +137,160 @@ export function ReportsPage() {
 
 export function ReportCreatePage() {
   const [tab, setTab] = useState<'new' | 'mine'>('new');
+  const [step, setStep] = useState(1);
   const [kind, setKind] = useState('VENUE_CHANGE');
   const [course, setCourse] = useState('');
-  const [description, setDescription] = useState('');
-  const [venue, setVenue] = useState('');
+  const [date, setDate] = useState('');
   const [time, setTime] = useState('');
+  const [originalVenue, setOriginalVenue] = useState('');
+  const [venue, setVenue] = useState('');
+  const [description, setDescription] = useState('');
+  const [source, setSource] = useState('CLASS_REP_ANNOUNCEMENT');
+  const [evidence, setEvidence] = useState<{ name: string; size: number } | null>(null);
+  const [honorCode, setHonorCode] = useState(false);
   const [preview, setPreview] = useState(false);
-  function prepare(e: FormEvent) { e.preventDefault(); setPreview(true); }
+  const [error, setError] = useState('');
+
+  const reportTypes = [
+    { value: 'VENUE_CHANGE', label: 'Venue change', detail: 'A different lecture hall or room.' },
+    { value: 'TIME_CHANGE', label: 'Time change', detail: 'The class starts or ends at a different time.' },
+    { value: 'CANCELLATION', label: 'Class cancelled', detail: 'The scheduled class will not hold.' },
+    { value: 'POSTPONEMENT', label: 'Class postponed', detail: 'The class moves to a later date.' },
+    { value: 'LECTURER_CHANGE', label: 'Lecturer change', detail: 'A different lecturer or substitute.' },
+    { value: 'CLASS_UPDATE', label: 'Class update', detail: 'A notice, test or practical requirement.' },
+  ];
+
+  function handleEvidenceChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const selected = event.target.files?.[0];
+    setError('');
+    if (!selected) {
+      setEvidence(null);
+      return;
+    }
+
+    const allowedTypes = ['image/jpeg', 'image/png', 'application/pdf'];
+    if (!allowedTypes.includes(selected.type)) {
+      setEvidence(null);
+      setError('Choose a JPG, PNG or PDF file.');
+      event.target.value = '';
+      return;
+    }
+
+    if (selected.size > 5 * 1024 * 1024) {
+      setEvidence(null);
+      setError('Evidence files must be 5 MB or smaller.');
+      event.target.value = '';
+      return;
+    }
+
+    setEvidence({ name: selected.name, size: selected.size });
+  }
+
+  function continueToReview(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError('');
+    if (!course.trim() || !description.trim()) {
+      setError('Add the course code and describe what happened before continuing.');
+      return;
+    }
+    setStep(3);
+  }
+
+  function prepareLocalPreview() {
+    if (!honorCode) {
+      setError('Confirm the report declaration before preparing the preview.');
+      return;
+    }
+    setError('');
+    setPreview(true);
+  }
+
   return <div className="portal-page">
     <PageHeader title="Report a change" description="Provide the information needed for an authorised academic review." actions={<button className="portal-button portal-button--secondary" type="button" onClick={() => setTab(tab === 'new' ? 'mine' : 'new')}><FileText size={17} /> {tab === 'new' ? 'My reports' : 'New report'}</button>} />
-    <PageNotice>Reports are not submitted to the university yet. The report API, evidence storage and review workflow still need to be implemented.</PageNotice>
-    <div className="portal-tabs"><button className={tab === 'new' ? 'is-active' : ''} onClick={() => setTab('new')}>Create report</button><button className={tab === 'mine' ? 'is-active' : ''} onClick={() => setTab('mine')}>My reports</button></div>
-    {tab === 'mine' ? <Card><EmptyPanel icon={ClipboardCheck} title="No report history available" description="Your submitted reports and their review progress will appear here after report services are connected." action={<button className="portal-button" onClick={() => setTab('new')}>Create a report</button>} /></Card> :
-      <Card className="portal-form-card"><div className="portal-form-heading"><div className="portal-icon-tile"><FileText size={20} /></div><div><h2>Report a lecture change</h2><p>Provide the details that an authorised reviewer can verify.</p></div></div>
-      {preview ? <div className="portal-preview"><div className="portal-success-icon"><CheckCircle2 size={25} /></div><h3>Report preview prepared</h3><p>This is only a local preview. Nothing has been submitted or saved.</p><dl><dt>Course</dt><dd>{course || 'Not provided'}</dd><dt>Report type</dt><dd>{kind.replaceAll('_',' ').toLowerCase()}</dd><dt>Proposed venue</dt><dd>{venue || 'Not provided'}</dd><dt>Proposed time</dt><dd>{time || 'Not provided'}</dd><dt>Description</dt><dd>{description || 'Not provided'}</dd></dl><button className="portal-button portal-button--secondary" onClick={() => setPreview(false)}>Edit report</button></div> :
-      <form className="portal-form" onSubmit={prepare}>
-        <label>Course code<input required value={course} onChange={e => setCourse(e.target.value)} placeholder="e.g. CSC 201" /></label>
-        <label>What needs to be reported?<select value={kind} onChange={e => setKind(e.target.value)}><option value="VENUE_CHANGE">Venue change</option><option value="TIME_CHANGE">Time change</option><option value="CANCELLATION">Cancellation</option><option value="LECTURE_ADDITION">Missing lecture</option><option value="OTHER">Other discrepancy</option></select></label>
-        <div className="portal-form-grid"><label>Proposed venue (optional)<input value={venue} onChange={e => setVenue(e.target.value)} placeholder="New venue" /></label><label>Proposed start time (optional)<input type="datetime-local" value={time} onChange={e => setTime(e.target.value)} /></label></div>
-        <label>What did you observe?<textarea required rows={5} value={description} onChange={e => setDescription(e.target.value)} placeholder="Describe the discrepancy and where the information came from." /></label>
-        <div className="portal-upload-placeholder"><UploadCloud size={20} /><div><strong>Supporting evidence</strong><span>Evidence upload will be enabled with the file-storage service.</span></div><span className="portal-coming-soon">Coming later</span></div>
-        <div className="portal-form-actions"><span><ShieldCheck size={16} /> Reports are checked before publication.</span><button className="portal-button" type="submit"><FileText size={17} /> Preview report</button></div>
-      </form>}
-    </Card>}
+    <PageNotice>This three-step report flow is a frontend implementation of the SCOPE design. It currently prepares a local preview only; report submission, evidence storage and review require backend APIs.</PageNotice>
+    <div className="portal-tabs"><button type="button" className={tab === 'new' ? 'is-active' : ''} onClick={() => setTab('new')}>Create report</button><button type="button" className={tab === 'mine' ? 'is-active' : ''} onClick={() => setTab('mine')}>My reports</button></div>
+    {tab === 'mine' ? <Card><EmptyPanel icon={ClipboardCheck} title="No report history available" description="Your submitted reports and their review progress will appear here after report services are connected." action={<button className="portal-button" type="button" onClick={() => setTab('new')}>Create a report</button>} /></Card> :
+      <Card className="portal-form-card scope-wizard">
+        {preview ? <div className="portal-preview">
+          <div className="portal-success-icon"><CheckCircle2 size={25} /></div>
+          <h3>Report preview prepared</h3>
+          <p>This is a local preview only. No report or evidence has been sent to RSU.</p>
+          <dl>
+            <dt>Course</dt><dd>{course}</dd>
+            <dt>Change type</dt><dd>{reportTypes.find(item => item.value === kind)?.label || kind}</dd>
+            <dt>Date and time</dt><dd>{date || 'Not provided'} {time}</dd>
+            <dt>Previous venue</dt><dd>{originalVenue || 'Not provided'}</dd>
+            <dt>Reported venue</dt><dd>{venue || 'Not provided'}</dd>
+            <dt>Announcement source</dt><dd>{source.replaceAll('_', ' ').toLowerCase()}</dd>
+            <dt>Evidence</dt><dd>{evidence?.name || 'No file attached'}</dd>
+            <dt>Description</dt><dd>{description}</dd>
+          </dl>
+          <div className="scope-wizard-actions">
+            <button className="portal-button portal-button--secondary" type="button" onClick={() => { setPreview(false); setStep(2); }}>Edit details</button>
+            <button className="portal-button" type="button" onClick={() => { setPreview(false); setStep(1); setHonorCode(false); }}>Start another report</button>
+          </div>
+        </div> : <>
+          <div className="scope-wizard-progress">
+            <div><span>STEP {step} OF 3</span><strong>{step === 1 ? 'Choose the change' : step === 2 ? 'Details & proof' : 'Final check'}</strong></div>
+            <span>{Math.round((step / 3) * 100)}% done</span>
+            <div className="scope-wizard-progress__track"><span style={{ width: `${(step / 3) * 100}%` }} /></div>
+          </div>
+          {error && <div className="portal-inline-feedback portal-inline-feedback--error scope-inline-error" role="alert">{error}</div>}
+          {step === 1 && <>
+            <div className="portal-form-heading"><div className="portal-icon-tile"><FileText size={20} /></div><div><h2>What changed?</h2><p>Pick the update announced by your lecturer or department.</p></div></div>
+            <div className="scope-report-types">
+              {reportTypes.map(item => <button type="button" key={item.value} className={kind === item.value ? 'scope-report-type is-active' : 'scope-report-type'} onClick={() => setKind(item.value)}>
+                <span className="scope-report-type__radio">{kind === item.value ? <CheckCircle2 size={17} /> : null}</span>
+                <strong>{item.label}</strong><small>{item.detail}</small>
+              </button>)}
+            </div>
+            <div className="scope-wizard-actions"><span>Choose the main change. You can add related details in the next step.</span><button className="portal-button" type="button" onClick={() => setStep(2)}>Next: Step 2 <ChevronRight size={16} /></button></div>
+          </>}
+          {step === 2 && <>
+            <div className="portal-form-heading"><div className="portal-icon-tile"><UploadCloud size={20} /></div><div><h2>Add details and proof</h2><p>Your report is not official until an authorised reviewer checks it.</p></div></div>
+            <form className="portal-form" onSubmit={continueToReview}>
+              <label>Course code<input required value={course} onChange={event => setCourse(event.target.value)} placeholder="e.g. CSC 201" /></label>
+              <div className="portal-form-grid">
+                <label>Date of lecture<input type="date" value={date} onChange={event => setDate(event.target.value)} /></label>
+                <label>Scheduled time<input type="time" value={time} onChange={event => setTime(event.target.value)} /></label>
+              </div>
+              <div className="portal-form-grid">
+                <label>Original venue<input value={originalVenue} onChange={event => setOriginalVenue(event.target.value)} placeholder="Current / previous hall" /></label>
+                <label>Reported new venue<input value={venue} onChange={event => setVenue(event.target.value)} placeholder="New hall, if applicable" /></label>
+              </div>
+              <label>What happened?<textarea required rows={4} maxLength={1000} value={description} onChange={event => setDescription(event.target.value)} placeholder="Describe the announcement, what changed, and where the information came from." /></label>
+              <label>Announcement source<select value={source} onChange={event => setSource(event.target.value)}><option value="CLASS_REP_ANNOUNCEMENT">Class representative announcement</option><option value="LECTURER_ANNOUNCEMENT">Lecturer announcement</option><option value="DEPARTMENT_NOTICE">Department notice</option><option value="FACULTY_NOTICE">Faculty notice</option><option value="OTHER">Other source</option></select></label>
+              <div className="scope-evidence">
+                <div><strong>Proof for review</strong><small>JPG, PNG or PDF · Maximum 5 MB</small></div>
+                <label className="portal-button portal-button--secondary"><UploadCloud size={16} /> Choose a file<input type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" onChange={handleEvidenceChange} /></label>
+                {evidence && <div className="scope-evidence__file"><FileText size={17} /><span>{evidence.name}</span><small>{(evidence.size / (1024 * 1024)).toFixed(2)} MB · Selected locally</small></div>}
+              </div>
+              <div className="scope-wizard-actions">
+                <button className="portal-button portal-button--secondary" type="button" onClick={() => setStep(1)}>Back</button>
+                <button className="portal-button" type="submit">Review report <ChevronRight size={16} /></button>
+              </div>
+            </form>
+          </>}
+          {step === 3 && <>
+            <div className="portal-form-heading"><div className="portal-icon-tile"><ClipboardCheck size={20} /></div><div><h2>Final check</h2><p>Check the information before preparing the report preview.</p></div></div>
+            <div className="scope-review-card">
+              <div><span>COURSE</span><strong>{course}</strong></div>
+              <div><span>CHANGE TYPE</span><strong>{reportTypes.find(item => item.value === kind)?.label || kind}</strong></div>
+              <div><span>DATE & TIME</span><strong>{date || 'Not provided'} {time}</strong></div>
+              <div><span>PREVIOUS VENUE</span><strong>{originalVenue || 'Not provided'}</strong></div>
+              <div><span>REPORTED VENUE</span><strong>{venue || 'Not provided'}</strong></div>
+              <div><span>DESCRIPTION</span><p>{description}</p></div>
+              <div><span>ATTACHED EVIDENCE</span><strong>{evidence?.name || 'No evidence attached'}</strong></div>
+            </div>
+            <div className="scope-report-warning"><ShieldCheck size={18} /><p><strong>What happens when submitted?</strong><br />An authorised faculty reviewer checks the report. It does not change the official timetable immediately.</p></div>
+            <label className="scope-honor-code"><input type="checkbox" checked={honorCode} onChange={event => setHonorCode(event.target.checked)} /><span>I confirm this report reflects a real announcement or observation and is accurate to the best of my knowledge.</span></label>
+            <div className="scope-wizard-actions">
+              <button className="portal-button portal-button--secondary" type="button" onClick={() => setStep(2)}>Back to details</button>
+              <button className="portal-button" type="button" onClick={prepareLocalPreview}><FileText size={16} /> Prepare preview</button>
+            </div>
+          </>}
+        </>}
+      </Card>}
   </div>;
 }
 
