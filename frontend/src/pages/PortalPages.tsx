@@ -378,7 +378,7 @@ export function UpdatesPage() {
     </div>
     <Card className="portal-toolbar">
       <SearchBar value={query} onChange={setQuery} placeholder="Search course code, title or hall" />
-      <span className="scope-updates-live"><span /> Official feed</span>
+      <span className="scope-updates-live scope-updates-live--pending"><span /> Awaiting connection</span>
     </Card>
     <div className="scope-updates-filters">
       {[
