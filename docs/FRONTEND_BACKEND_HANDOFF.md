@@ -161,7 +161,7 @@ The following are **required API capabilities**, not existing routes. The backen
 
 The current frontend has the correct high-level route families and green/mint theme, but it is **not yet a full reproduction of the 78-page SCOPE reference**. In particular:
 
-- Student navigation is currently a desktop sidebar rather than the reference's mobile bottom navigation.
+- A mobile bottom navigation already exists with Home, Lectures, Report, My reports and Profile; the desktop layout uses a sidebar. Final spacing, active-state and screen-by-screen visual comparison against the reference still needs review.
 - The dashboard is a simplified empty-state layout; the reference contains the active-term header, verified-change card, lecture summary, report progress and campus notice.
 - The lecture feed, update detail and course/venue search screens need their reference-specific card layouts and filters.
 - Report creation is currently a single local-preview form; the reference shows a three-step flow with evidence attachment.
