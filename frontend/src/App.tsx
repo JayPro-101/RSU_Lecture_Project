@@ -18,6 +18,7 @@ import {
   ReportCreatePage,
   MyReportsPage,
   PublishedUpdatesPage,
+  UpdatesPage,
   NotificationsPage,
   ProfilePage,
   SettingsPage,
@@ -53,6 +54,7 @@ const App = () => (
           <Route element={<DashboardLayout />}>
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/lectures" element={<LecturesPage />} />
+            <Route path="/updates" element={<UpdatesPage />} />
             <Route path="/venues" element={<VenuesPage />} />
             <Route path="/reports" element={<ReportsPage />} />
             <Route path="/reports/new" element={<ReportCreatePage />} />
