@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router';
 
 import { AuthProvider } from './services/auth-context';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -30,7 +30,7 @@ const NotFoundPage = () => (
     <h1>404</h1>
     <h2>Page not found</h2>
     <p>The page you're looking for doesn't exist.</p>
-    <a href="/dashboard">Return to dashboard</a>
+    <Link to="/dashboard">Return to dashboard</Link>
   </div>
 );
 
