@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 
 import { AuthProvider } from './services/auth-context';
@@ -12,51 +11,72 @@ import ResendVerificationPage from './pages/ResendVerificationPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import DashboardPage from './pages/DashboardPage';
+import {
+  LecturesPage,
+  VenuesPage,
+  ReportsPage,
+  NotificationsPage,
+  ProfilePage,
+  SettingsPage,
+  ReviewerDashboardPage,
+  ReviewQueuePage,
+  ReviewDetailPage,
+  AdminReviewersPage,
+  UnauthorizedPage,
+} from './pages/PortalPages';
 
 const NotFoundPage = () => (
   <div className="not-found-page">
     <h1>404</h1>
     <h2>Page not found</h2>
     <p>The page you're looking for doesn't exist.</p>
-    <a href="/login">Return to sign in</a>
+    <a href="/dashboard">Return to dashboard</a>
   </div>
 );
 
-const App = () => {
-  return (
-    <BrowserRouter>
-      <AuthProvider>
-        <Routes>
-          {/* Public routes */}
-          <Route path="/" element={<Navigate to="/login" replace />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          <Route path="/verify-email" element={<VerifyEmailPage />} />
-          <Route
-            path="/resend-verification"
-            element={<ResendVerificationPage />}
-          />
-          <Route
-            path="/forgot-password"
-            element={<ForgotPasswordPage />}
-          />
-          <Route
-            path="/reset-password"
-            element={<ResetPasswordPage />}
-          />
+const App = () => (
+  <BrowserRouter>
+    <AuthProvider>
+      <Routes>
+        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/verify-email" element={<VerifyEmailPage />} />
+        <Route path="/resend-verification" element={<ResendVerificationPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
 
-          {/* Protected application routes */}
-          <Route element={<ProtectedRoute />}>
-            <Route element={<DashboardLayout />}>
-              <Route path="/dashboard" element={<DashboardPage />} />
-            </Route>
+        <Route element={<ProtectedRoute />}>
+          <Route element={<DashboardLayout />}>
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/lectures" element={<LecturesPage />} />
+            <Route path="/venues" element={<VenuesPage />} />
+            <Route path="/reports" element={<ReportsPage />} />
+            <Route path="/notifications" element={<NotificationsPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/unauthorized" element={<UnauthorizedPage />} />
           </Route>
+        </Route>
 
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </AuthProvider>
-    </BrowserRouter>
-  );
-};
+        <Route element={<ProtectedRoute allowedRoles={['STUDENT_MODERATOR', 'ACADEMIC_REPRESENTATIVE', 'PLATFORM_ADMIN']} />}>
+          <Route element={<DashboardLayout />}>
+            <Route path="/reviewer" element={<ReviewerDashboardPage />} />
+            <Route path="/reviewer/queue" element={<ReviewQueuePage />} />
+            <Route path="/reviewer/reports/:reportId" element={<ReviewDetailPage />} />
+          </Route>
+        </Route>
+
+        <Route element={<ProtectedRoute allowedRoles={['PLATFORM_ADMIN']} />}>
+          <Route element={<DashboardLayout />}>
+            <Route path="/admin/reviewers" element={<AdminReviewersPage />} />
+          </Route>
+        </Route>
+
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </AuthProvider>
+  </BrowserRouter>
+);
 
 export default App;
