@@ -125,7 +125,7 @@ The following are **required API capabilities**, not existing routes. The backen
 - Enforce that only authorised reviewers can verify/publish; students must never be able to mark their own reports as verified.
 
 ### Reports and evidence
-- Create a report against a known lecture/course, with change type, description and proposed values.
+- Create a report against a known lecture/course, with change type, description, date/time, previous/new values and announcement source. Agree the supported change-type enum with the frontend: venue change, time change, cancellation, postponement, lecturer change and class update.
 - Upload and retrieve evidence using an agreed storage mechanism and size/type limits.
 - List the current user's reports and their status/history.
 - Support reviewer assignment, claim/release, request-clarification, approve/reject and publication transitions.
@@ -164,7 +164,7 @@ The current frontend has the correct high-level route families and green/mint th
 - A mobile bottom navigation already exists with Home, Lectures, Report, My reports and Profile; the desktop layout uses a sidebar. Final spacing, active-state and screen-by-screen visual comparison against the reference still needs review.
 - The dashboard is a simplified empty-state layout; the reference contains the active-term header, verified-change card, lecture summary, report progress and campus notice.
 - The lecture feed, update detail and course/venue search screens need their reference-specific card layouts and filters.
-- Report creation is currently a single local-preview form; the reference shows a three-step flow with evidence attachment.
+- Report creation now has a three-step frontend wizard with change selection, details/evidence selection and final review. Evidence is selected locally only; no upload or report submission occurs until backend storage and report endpoints exist.
 - Registration academic fields are disabled because the backend does not accept/store them.
 - Verification is link-token based; the reference shows a six-digit code.
 - Reviewer and admin screens are structural placeholders pending backend contracts.
