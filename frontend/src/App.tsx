@@ -15,6 +15,8 @@ import {
   LecturesPage,
   VenuesPage,
   ReportsPage,
+  MyReportsPage,
+  PublishedUpdatesPage,
   NotificationsPage,
   ProfilePage,
   SettingsPage,
@@ -52,6 +54,7 @@ const App = () => (
             <Route path="/lectures" element={<LecturesPage />} />
             <Route path="/venues" element={<VenuesPage />} />
             <Route path="/reports" element={<ReportsPage />} />
+            <Route path="/my-reports" element={<MyReportsPage />} />
             <Route path="/notifications" element={<NotificationsPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/settings" element={<SettingsPage />} />
@@ -63,6 +66,7 @@ const App = () => (
           <Route element={<DashboardLayout />}>
             <Route path="/reviewer" element={<ReviewerDashboardPage />} />
             <Route path="/reviewer/queue" element={<ReviewQueuePage />} />
+            <Route path="/reviewer/published" element={<PublishedUpdatesPage />} />
             <Route path="/reviewer/reports/:reportId" element={<ReviewDetailPage />} />
           </Route>
         </Route>
