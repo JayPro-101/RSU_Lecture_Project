@@ -95,6 +95,22 @@ export function NotificationsPage() {
   </div>;
 }
 
+export function MyReportsPage() {
+  return <div className="portal-page">
+    <PageHeader title="My reports" description="Track the reports you have submitted and see their verification progress." />
+    <PageNotice>Your report history will appear here when the report-management API is available. No report records are being fabricated.</PageNotice>
+    <Card><EmptyPanel icon={ClipboardCheck} title="Your reports will appear here" description="After report services are connected, you will be able to review submission dates, verification status, reviewer feedback and publication outcomes." action={<Link className="portal-text-link" to="/reports">Create a report <ChevronRight size={16} /></Link>} /></Card>
+  </div>;
+}
+
+export function PublishedUpdatesPage() {
+  return <div className="portal-page">
+    <PageHeader title="Published updates" description="Review verified timetable changes approved for students." />
+    <PageNotice>The publication feed and audit endpoints have not yet been added to the backend.</PageNotice>
+    <Card><EmptyPanel icon={CheckCircle2} title="No published updates loaded" description="Approved lecture changes will be listed here once the publication service is available." /></Card>
+  </div>;
+}
+
 export function ProfilePage() {
   const { user, refreshUser } = useAuth();
   const [displayName, setDisplayName] = useState(user?.displayName || '');
