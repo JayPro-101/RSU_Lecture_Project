@@ -46,9 +46,13 @@ export default function Sidebar({ isOpen = false, onClose }: SidebarProps) {
           {navigationItems.map((item) => {
             const Icon = item.icon;
             return (
-              <NavLink key={item.path} to={item.path} end={item.path === '/dashboard'}
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.path === '/dashboard' || item.path === '/reviewer'}
                 className={({ isActive }) => `sidebar__link ${isActive ? 'sidebar__link--active' : ''}`}
-                onClick={onClose}>
+                onClick={onClose}
+              >
                 <Icon size={19} /><span>{item.label}</span>
               </NavLink>
             );
