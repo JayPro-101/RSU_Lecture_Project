@@ -30,8 +30,13 @@ async function request<T>(
   endpoint: string,
   options: ApiRequestOptions = {}
 ): Promise<T> {
-  const { body, headers, ...requestOptions } = options;
+  if (!env.isApiConfigured) {
+    throw new Error(
+      'The API URL is not configured. Set VITE_API_URL to the deployed backend origin.'
+    );
+  }
 
+  const { body, headers, ...requestOptions } = options;
   const isFormData = body instanceof FormData;
   const requestHeaders = new Headers(headers);
 
@@ -40,8 +45,8 @@ async function request<T>(
   }
 
   // Refresh is authenticated by the httpOnly refresh cookie, not the
-  // potentially expired access token. All other protected calls receive
-  // the current bearer token unless the caller explicitly supplied one.
+  // potentially expired access token. Other protected calls receive the
+  // current bearer token unless the caller explicitly supplied one.
   if (
     currentAccessToken &&
     endpoint !== '/auth/refresh' &&
