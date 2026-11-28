@@ -163,7 +163,7 @@ The current frontend has the correct high-level route families and green/mint th
 
 - A mobile bottom navigation already exists with Home, Lectures, Report, My reports and Profile; the desktop layout uses a sidebar. Final spacing, active-state and screen-by-screen visual comparison against the reference still needs review.
 - The dashboard is a simplified empty-state layout; the reference contains the active-term header, verified-change card, lecture summary, report progress and campus notice.
-- The lecture feed and update-detail screens still need their reference-specific card layouts. Student verified-updates and academic search screens now have dedicated routes and filter/search controls, but cannot show results without backend services.
+- The lecture feed and update-detail screens still need their reference-specific card layouts. The timetable now has a seven-day week overview as well as the day view; both remain empty-state previews until timetable data exists. Student verified-updates and academic search screens have dedicated routes and filter/search controls, but cannot show results without backend services.
 - Report creation now has a three-step frontend wizard with change selection, details/evidence selection and final review. Evidence is selected locally only; no upload or report submission occurs until backend storage and report endpoints exist.
 - Registration academic fields are disabled because the backend does not accept/store them.
 - Verification is link-token based; the reference shows a six-digit code.
@@ -201,7 +201,7 @@ This visual audit reviewed all 78 pages of the PDF. “Partial” means the rout
 | 12–13 | Verified update feed and update-card variants | Dedicated student feed screen and filters exist; update cards/data remain unavailable without publication API |
 | 14 | Full lecture-update detail | Not implemented; no update-detail endpoint |
 | 15–16 | Course/venue search and filter sheet | Dedicated academic search screen with course/lecturer/venue categories and query handoff exists; reference result cards and full filter sheet remain pending an academic directory API |
-| 17 | Daily/weekly lecture timetable | Partial: date strip, day/week selector and status filters exist; lecture cards require timetable API |
+| 17 | Daily/weekly lecture timetable | Partial: date strip, day/week selector, seven-day week overview and status filters exist; lecture cards require timetable API |
 | 18 | Report overview / how it works | Implemented as a close structural overview with unavailable live metrics |
 | 19–23 | Three-step report wizard, evidence, final review and submission receipt | Three-step frontend wizard now exists; evidence is local-only and final action prepares a preview, not a submission |
 | 24 | Offline encrypted report draft | Not implemented; do not claim encrypted local draft storage |
