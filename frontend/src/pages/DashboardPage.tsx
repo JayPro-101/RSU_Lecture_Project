@@ -6,7 +6,6 @@ import {
   CalendarDays,
   CheckCircle2,
   MapPin,
-  Clock3,
   ClipboardList,
   ChevronRight,
   Bell,
