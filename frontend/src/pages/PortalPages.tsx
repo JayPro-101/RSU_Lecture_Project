@@ -99,12 +99,10 @@ export function ProfilePage() {
   return <div className="portal-page">
     <PageHeader title="My profile" description="Your account identity and university portal access." />
     <div className="portal-profile-hero"><div className="portal-avatar">{(user?.displayName || 'S').slice(0,1).toUpperCase()}</div><div><h2>{user?.displayName || 'Student account'}</h2><p>{user?.email}</p><span className="portal-status"><CheckCircle2 size={14} /> {user?.accountStatus?.replaceAll('_',' ') || 'Account status unavailable'}</span></div></div>
-    <div className="portal-two-col"><Card><h2 className="portal-card-title">Account information</h2><div className="portal-detail-list"><div><span>Display name</span><strong>{user?.displayName || '—'}</strong></div><div><span>University email</span><strong>{user?.email || '—'}</strong></div><div><span>Account role</span><strong>{user?.role?.replaceAll('_',' ') || '—'}</strong></div><div><span>Account created</span><strong>{user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : '—'}</strong></div></div></Card><Card><h2 className="portal-card-title">Academic information</h2><EmptyPanel icon={GraduationCapIcon} title="Academic profile not linked" description="Matric number, faculty, department and level require an academic profile service. They are not inferred from your email." /></Card></div>
+    <div className="portal-two-col"><Card><h2 className="portal-card-title">Account information</h2><div className="portal-detail-list"><div><span>Display name</span><strong>{user?.displayName || '—'}</strong></div><div><span>University email</span><strong>{user?.email || '—'}</strong></div><div><span>Account role</span><strong>{user?.role?.replaceAll('_',' ') || '—'}</strong></div><div><span>Account created</span><strong>{user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : '—'}</strong></div></div></Card><Card><h2 className="portal-card-title">Academic information</h2><EmptyPanel icon={BookOpen} title="Academic profile not linked" description="Matric number, faculty, department and level require an academic profile service. They are not inferred from your email." /></Card></div>
     <PageNotice>Profile editing, matriculation verification and academic-role evidence are not available in the current backend.</PageNotice>
   </div>;
 }
-
-function GraduationCapIcon(props: { size?: number }) { return <BookOpen size={props.size || 25} />; }
 
 export function SettingsPage() {
   const [theme, setTheme] = useState('system');
