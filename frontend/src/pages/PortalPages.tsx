@@ -1,0 +1,147 @@
+import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { Link } from 'react-router';
+import {
+  CalendarDays, MapPin, FileText, Bell, UserRound, Settings, Search,
+  Plus, Clock3, ShieldCheck, ClipboardCheck, Users, Filter, ArrowUpRight,
+  AlertCircle, CheckCircle2, CircleHelp, WifiOff, SlidersHorizontal,
+  ChevronRight, UploadCloud, BookOpen, Building2, LockKeyhole
+} from 'lucide-react';
+import { useAuth } from '../services/auth-context';
+import PageHeader from '../components/PageHeader';
+import Card from '../components/Card';
+
+function PageNotice({ children }: { children: ReactNode }) {
+  return <div className="portal-notice"><AlertCircle size={17} /><span>{children}</span></div>;
+}
+
+function EmptyPanel({ icon: Icon, title, description, action }: {
+  icon: typeof CalendarDays; title: string; description: string; action?: ReactNode;
+}) {
+  return <div className="portal-empty"><div className="portal-empty__icon"><Icon size={25} /></div><h3>{title}</h3><p>{description}</p>{action}</div>;
+}
+
+function Metric({ label, value, icon: Icon, detail }: {
+  label: string; value: string; icon: typeof CalendarDays; detail: string;
+}) {
+  return <Card className="portal-metric"><div className="portal-metric__top"><span>{label}</span><Icon size={19} /></div><strong>{value}</strong><small>{detail}</small></Card>;
+}
+
+function SearchBar({ value, onChange, placeholder }: {
+  value: string; onChange: (value: string) => void; placeholder: string;
+}) {
+  return <label className="portal-search"><Search size={18} /><input value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} /></label>;
+}
+
+export function LecturesPage() {
+  const [query, setQuery] = useState('');
+  const [view, setView] = useState<'day' | 'week'>('day');
+  return <div className="portal-page">
+    <PageHeader title="Lecture schedule" description="Browse your approved timetable and keep track of verified changes." actions={<button className="portal-button" type="button" onClick={() => setView(view === 'day' ? 'week' : 'day')}><CalendarDays size={17} /> {view === 'day' ? 'Week view' : 'Day view'}</button>} />
+    <PageNotice>Lecture schedules will appear here when the timetable API is connected. No sample timetable entries are being presented as official data.</PageNotice>
+    <div className="portal-metrics"><Metric label="Scheduled today" value="—" icon={CalendarDays} detail="Awaiting timetable data" /><Metric label="Verified changes" value="—" icon={CheckCircle2} detail="Awaiting publication feed" /><Metric label="Next lecture" value="—" icon={Clock3} detail="No schedule loaded" /></div>
+    <Card className="portal-toolbar"><SearchBar value={query} onChange={setQuery} placeholder="Search course code, title, lecturer or venue" /><div className="portal-filter-label"><SlidersHorizontal size={16} /> {view === 'day' ? 'Daily schedule' : 'Weekly schedule'}</div></Card>
+    <Card><EmptyPanel icon={CalendarDays} title="Your timetable is not available yet" description={query ? 'No local results can be searched until the timetable data service is connected.' : 'Once the university timetable service is connected, approved lectures, time slots, venues and verified changes will be shown here.'} action={<Link className="portal-text-link" to="/venues">Browse venue directory <ChevronRight size={16} /></Link>} /></Card>
+  </div>;
+}
+
+export function VenuesPage() {
+  const [query, setQuery] = useState('');
+  const [building, setBuilding] = useState('all');
+  return <div className="portal-page">
+    <PageHeader title="Campus venues" description="Find lecture halls, laboratories and campus teaching spaces." />
+    <PageNotice>The venue directory is awaiting its backend data source. Venue names and availability will not be fabricated.</PageNotice>
+    <Card className="portal-toolbar"><SearchBar value={query} onChange={setQuery} placeholder="Search venue name or building" /><select className="portal-select" value={building} onChange={e => setBuilding(e.target.value)}><option value="all">All venue types</option><option value="lecture">Lecture halls</option><option value="lab">Laboratories</option><option value="other">Other spaces</option></select></Card>
+    <div className="portal-metrics"><Metric label="Registered venues" value="—" icon={Building2} detail="Directory not connected" /><Metric label="Available now" value="—" icon={CheckCircle2} detail="Live occupancy unavailable" /><Metric label="Reported issues" value="—" icon={AlertCircle} detail="No venue reports loaded" /></div>
+    <Card><EmptyPanel icon={MapPin} title="No venue records loaded" description="When the venue service is available, you will be able to search buildings, view hall details and check published availability." /></Card>
+  </div>;
+}
+
+export function ReportsPage() {
+  const [tab, setTab] = useState<'new' | 'mine'>('new');
+  const [kind, setKind] = useState('VENUE_CHANGE');
+  const [course, setCourse] = useState('');
+  const [description, setDescription] = useState('');
+  const [venue, setVenue] = useState('');
+  const [time, setTime] = useState('');
+  const [preview, setPreview] = useState(false);
+  function prepare(e: FormEvent) { e.preventDefault(); setPreview(true); }
+  return <div className="portal-page">
+    <PageHeader title="Lecture reports" description="Report a possible timetable or venue discrepancy for authorised review." actions={<button className="portal-button portal-button--secondary" type="button" onClick={() => setTab(tab === 'new' ? 'mine' : 'new')}><FileText size={17} /> {tab === 'new' ? 'My reports' : 'New report'}</button>} />
+    <PageNotice>Reports are not submitted to the university yet. The report API, evidence storage and review workflow still need to be implemented.</PageNotice>
+    <div className="portal-tabs"><button className={tab === 'new' ? 'is-active' : ''} onClick={() => setTab('new')}>Create report</button><button className={tab === 'mine' ? 'is-active' : ''} onClick={() => setTab('mine')}>My reports</button></div>
+    {tab === 'mine' ? <Card><EmptyPanel icon={ClipboardCheck} title="No report history available" description="Your submitted reports and their review progress will appear here after report services are connected." action={<button className="portal-button" onClick={() => setTab('new')}>Create a report</button>} /></Card> :
+      <Card className="portal-form-card"><div className="portal-form-heading"><div className="portal-icon-tile"><FileText size={20} /></div><div><h2>Report a lecture change</h2><p>Provide the details that an authorised reviewer can verify.</p></div></div>
+      {preview ? <div className="portal-preview"><div className="portal-success-icon"><CheckCircle2 size={25} /></div><h3>Report preview prepared</h3><p>This is only a local preview. Nothing has been submitted or saved.</p><dl><dt>Course</dt><dd>{course || 'Not provided'}</dd><dt>Report type</dt><dd>{kind.replaceAll('_',' ').toLowerCase()}</dd><dt>Proposed venue</dt><dd>{venue || 'Not provided'}</dd><dt>Proposed time</dt><dd>{time || 'Not provided'}</dd><dt>Description</dt><dd>{description || 'Not provided'}</dd></dl><button className="portal-button portal-button--secondary" onClick={() => setPreview(false)}>Edit report</button></div> :
+      <form className="portal-form" onSubmit={prepare}>
+        <label>Course code<input required value={course} onChange={e => setCourse(e.target.value)} placeholder="e.g. CSC 201" /></label>
+        <label>What needs to be reported?<select value={kind} onChange={e => setKind(e.target.value)}><option value="VENUE_CHANGE">Venue change</option><option value="TIME_CHANGE">Time change</option><option value="CANCELLATION">Cancellation</option><option value="LECTURE_ADDITION">Missing lecture</option><option value="OTHER">Other discrepancy</option></select></label>
+        <div className="portal-form-grid"><label>Proposed venue (optional)<input value={venue} onChange={e => setVenue(e.target.value)} placeholder="New venue" /></label><label>Proposed start time (optional)<input type="datetime-local" value={time} onChange={e => setTime(e.target.value)} /></label></div>
+        <label>What did you observe?<textarea required rows={5} value={description} onChange={e => setDescription(e.target.value)} placeholder="Describe the discrepancy and where the information came from." /></label>
+        <div className="portal-upload-placeholder"><UploadCloud size={20} /><div><strong>Supporting evidence</strong><span>Evidence upload will be enabled with the file-storage service.</span></div><span className="portal-coming-soon">Coming later</span></div>
+        <div className="portal-form-actions"><span><ShieldCheck size={16} /> Reports are checked before publication.</span><button className="portal-button" type="submit"><FileText size={17} /> Preview report</button></div>
+      </form>}
+    </Card>
+  </div>;
+}
+
+export function NotificationsPage() {
+  const [filter, setFilter] = useState('all');
+  return <div className="portal-page">
+    <PageHeader title="Notifications" description="Important timetable updates and report activity." />
+    <PageNotice>Notifications will populate after the notification service is implemented. Urgent changes will be clearly distinguished from routine updates.</PageNotice>
+    <div className="portal-tabs">{[['all','All notifications'],['urgent','Urgent'],['reports','Report updates']].map(([key,label]) => <button key={key} className={filter === key ? 'is-active' : ''} onClick={() => setFilter(key)}>{label}</button>)}</div>
+    <Card><EmptyPanel icon={Bell} title="You're all caught up" description="There are no notifications to display because your account has not received any notification records yet." /></Card>
+  </div>;
+}
+
+export function ProfilePage() {
+  const { user } = useAuth();
+  return <div className="portal-page">
+    <PageHeader title="My profile" description="Your account identity and university portal access." />
+    <div className="portal-profile-hero"><div className="portal-avatar">{(user?.displayName || 'S').slice(0,1).toUpperCase()}</div><div><h2>{user?.displayName || 'Student account'}</h2><p>{user?.email}</p><span className="portal-status"><CheckCircle2 size={14} /> {user?.accountStatus?.replaceAll('_',' ') || 'Account status unavailable'}</span></div></div>
+    <div className="portal-two-col"><Card><h2 className="portal-card-title">Account information</h2><div className="portal-detail-list"><div><span>Display name</span><strong>{user?.displayName || '—'}</strong></div><div><span>University email</span><strong>{user?.email || '—'}</strong></div><div><span>Account role</span><strong>{user?.role?.replaceAll('_',' ') || '—'}</strong></div><div><span>Account created</span><strong>{user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : '—'}</strong></div></div></Card><Card><h2 className="portal-card-title">Academic information</h2><EmptyPanel icon={GraduationCapIcon} title="Academic profile not linked" description="Matric number, faculty, department and level require an academic profile service. They are not inferred from your email." /></Card></div>
+    <PageNotice>Profile editing, matriculation verification and academic-role evidence are not available in the current backend.</PageNotice>
+  </div>;
+}
+
+function GraduationCapIcon(props: { size?: number }) { return <BookOpen size={props.size || 25} />; }
+
+export function SettingsPage() {
+  const [theme, setTheme] = useState('system');
+  const [sync, setSync] = useState('live');
+  const [largeText, setLargeText] = useState(false);
+  const [highContrast, setHighContrast] = useState(true);
+  return <div className="portal-page">
+    <PageHeader title="Settings" description="Manage your portal preferences and account security." />
+    <PageNotice>These controls are interface previews. Preferences are not persisted until a settings API is added.</PageNotice>
+    <div className="portal-settings-grid"><Card><div className="portal-setting-heading"><div className="portal-icon-tile"><Bell size={19} /></div><div><h2>Notification preferences</h2><p>Choose how you receive timetable alerts.</p></div></div><label className="portal-setting-row"><span><strong>Urgent venue changes</strong><small>Keep critical schedule alerts enabled.</small></span><input type="checkbox" defaultChecked disabled /></label><label className="portal-setting-row"><span><strong>Class cancellations</strong><small>Receive cancellation notices.</small></span><input type="checkbox" defaultChecked /></label><label className="portal-setting-row"><span><strong>Report feedback</strong><small>Updates when a report is reviewed.</small></span><input type="checkbox" defaultChecked /></label></Card>
+    <Card><div className="portal-setting-heading"><div className="portal-icon-tile"><WifiOff size={19} /></div><div><h2>Network & sync</h2><p>Choose how the portal checks for updates.</p></div></div><label className="portal-setting-row"><span><strong>Live updates</strong><small>Instant updates when connected.</small></span><input type="radio" name="sync" checked={sync === 'live'} onChange={() => setSync('live')} /></label><label className="portal-setting-row"><span><strong>Periodic checks</strong><small>Check in the background.</small></span><input type="radio" name="sync" checked={sync === 'periodic'} onChange={() => setSync('periodic')} /></label><label className="portal-setting-row"><span><strong>Manual refresh</strong><small>Only fetch when requested.</small></span><input type="radio" name="sync" checked={sync === 'manual'} onChange={() => setSync('manual')} /></label></Card>
+    <Card><div className="portal-setting-heading"><div className="portal-icon-tile"><Settings size={19} /></div><div><h2>Appearance & accessibility</h2><p>Adjust how information is displayed.</p></div></div><label className="portal-setting-row"><span><strong>Theme</strong><small>Choose your preferred appearance.</small></span><select className="portal-select" value={theme} onChange={e => setTheme(e.target.value)}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label className="portal-setting-row"><span><strong>Larger text</strong><small>Increase reading size.</small></span><input type="checkbox" checked={largeText} onChange={e => setLargeText(e.target.checked)} /></label><label className="portal-setting-row"><span><strong>High-contrast alerts</strong><small>Make important changes easier to identify.</small></span><input type="checkbox" checked={highContrast} onChange={e => setHighContrast(e.target.checked)} /></label></Card>
+    <Card><div className="portal-setting-heading"><div className="portal-icon-tile"><LockKeyhole size={19} /></div><div><h2>Account security</h2><p>Protect access to your university account.</p></div></div><div className="portal-security-item"><ShieldCheck size={19} /><div><strong>Email verification</strong><small>{'Your email verification status is managed by the authentication service.'}</small></div></div><div className="portal-security-item"><CircleHelp size={19} /><div><strong>Need help?</strong><small>Contact your university ICT helpdesk for account assistance.</small></div></div></Card></div>
+  </div>;
+}
+
+export function ReviewerDashboardPage() {
+  return <div className="portal-page"><PageHeader title="Reviewer workspace" description="Review submitted timetable discrepancies within your assigned academic scope." /><PageNotice>Reviewer queues and published statistics are not yet backed by report and timetable services.</PageNotice><div className="portal-metrics"><Metric label="Pending review" value="—" icon={ClipboardCheck} detail="Queue not connected" /><Metric label="In review" value="—" icon={Clock3} detail="No review records loaded" /><Metric label="Published updates" value="—" icon={CheckCircle2} detail="Publication feed unavailable" /></div><Card><EmptyPanel icon={ShieldCheck} title="No review tasks loaded" description="Reports assigned to your reviewer scope will appear here once the review workflow is implemented." action={<Link className="portal-text-link" to="/reviewer/queue">Open review queue <ChevronRight size={16} /></Link>} /></Card></div>;
+}
+
+export function ReviewQueuePage() {
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState('all');
+  return <div className="portal-page"><PageHeader title="Review queue" description="Inspect reports awaiting authorised academic verification." /><PageNotice>Queue records, reviewer assignments and report evidence are not available from the current backend.</PageNotice><Card className="portal-toolbar"><SearchBar value={query} onChange={setQuery} placeholder="Search report reference or course" /><select className="portal-select" value={status} onChange={e => setStatus(e.target.value)}><option value="all">All statuses</option><option value="pending">Pending</option><option value="review">Under review</option><option value="clarification">Needs clarification</option></select><span className="portal-filter-label"><Filter size={16} /> Assigned scope</span></Card><Card><EmptyPanel icon={ClipboardCheck} title="Review queue is empty" description="No report data has been loaded. This is not confirmation that there are no reports awaiting review at the university." /></Card></div>;
+}
+
+export function ReviewDetailPage() {
+  const [decision, setDecision] = useState('approve');
+  const [notes, setNotes] = useState('');
+  return <div className="portal-page"><PageHeader title="Review report" description="Verify the submitted information and record a review decision." /><PageNotice>This is a review-form interface only. It cannot approve, reject or publish an academic timetable change until the backend review workflow exists.</PageNotice><Card><EmptyPanel icon={FileText} title="No report selected" description="Open a report from the review queue after report records are available." action={<Link className="portal-text-link" to="/reviewer/queue">Return to review queue <ChevronRight size={16} /></Link>} /></Card><Card className="portal-form-card"><h2 className="portal-card-title">Decision form preview</h2><form className="portal-form" onSubmit={e => e.preventDefault()}><label>Proposed decision<select value={decision} onChange={e => setDecision(e.target.value)}><option value="approve">Recommend approval</option><option value="clarification">Request clarification</option><option value="reject">Recommend rejection</option></select></label><label>Verification notes<textarea rows={4} value={notes} onChange={e => setNotes(e.target.value)} placeholder="Record the evidence checked and the reason for your recommendation." /></label><button className="portal-button" type="button" disabled><ShieldCheck size={17} /> Decision action unavailable</button></form></Card></div>;
+}
+
+export function AdminReviewersPage() {
+  const [query, setQuery] = useState('');
+  return <div className="portal-page"><PageHeader title="Reviewer administration" description="Manage authorised reviewer access and assigned scopes." /><PageNotice>Reviewer management requires secure administration endpoints. No staff directory or access grants are being simulated.</PageNotice><div className="portal-metrics"><Metric label="Active reviewers" value="—" icon={Users} detail="Directory unavailable" /><Metric label="Pending access requests" value="—" icon={Clock3} detail="Request service unavailable" /><Metric label="Inactive assignments" value="—" icon={LockKeyhole} detail="Assignment data unavailable" /></div><Card className="portal-toolbar"><SearchBar value={query} onChange={setQuery} placeholder="Search reviewer name, staff ID or faculty" /><button className="portal-button" type="button" disabled><Plus size={17} /> Add reviewer</button></Card><Card><EmptyPanel icon={Users} title="Reviewer directory not connected" description="Platform administrators will be able to inspect reviewer accounts, assign department or course scopes and manage publication permissions after the administration API is implemented." /></Card></div>;
+}
+
+export function UnauthorizedPage() {
+  return <div className="portal-page"><PageHeader title="Access restricted" description="Your account does not have permission to open this workspace." /><Card><EmptyPanel icon={LockKeyhole} title="Authorised access required" description="Reviewer and administration tools are available only to accounts with the corresponding server-assigned role." action={<Link className="portal-text-link" to="/dashboard">Return to student dashboard <ChevronRight size={16} /></Link>} /></Card></div>;
+}
