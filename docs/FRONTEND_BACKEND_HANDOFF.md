@@ -93,9 +93,9 @@ Account statuses: `PENDING_VERIFICATION`, `ACTIVE`, `SUSPENDED`, `DEACTIVATED`.
 | Forgot / reset password | Uses existing auth endpoints | Contract available; verify email links and token expiry |
 | Current user | Uses `GET /auth/me` | Connected |
 | Profile read/update | Uses `GET /users/me` and `PATCH /users/me` | Connected; only display name editable |
-| Timetable / lectures | UI only | No backend module or endpoint found |
-| Verified updates / update detail | UI only | No backend module or endpoint found |
-| Course and venue search | UI only | No backend module or endpoint found |
+| Timetable / lectures | UI controls and date/status filters | No backend module or endpoint found |
+| Verified updates / update detail | Student verified-updates feed screen and reviewer published-updates placeholder exist | No backend publication feed or update-detail endpoint found |
+| Course and venue search | Dedicated search screen and dashboard search navigation exist; results remain empty until data API exists | No backend academic directory/search endpoint found |
 | Venue directory / availability | UI only | No backend module or endpoint found |
 | Report creation / evidence upload | Local preview only | No report API or storage integration found |
 | My reports / report history | UI only | No report API found |
@@ -163,7 +163,7 @@ The current frontend has the correct high-level route families and green/mint th
 
 - A mobile bottom navigation already exists with Home, Lectures, Report, My reports and Profile; the desktop layout uses a sidebar. Final spacing, active-state and screen-by-screen visual comparison against the reference still needs review.
 - The dashboard is a simplified empty-state layout; the reference contains the active-term header, verified-change card, lecture summary, report progress and campus notice.
-- The lecture feed, update detail and course/venue search screens need their reference-specific card layouts and filters.
+- The lecture feed and update-detail screens still need their reference-specific card layouts. Student verified-updates and academic search screens now have dedicated routes and filter/search controls, but cannot show results without backend services.
 - Report creation now has a three-step frontend wizard with change selection, details/evidence selection and final review. Evidence is selected locally only; no upload or report submission occurs until backend storage and report endpoints exist.
 - Registration academic fields are disabled because the backend does not accept/store them.
 - Verification is link-token based; the reference shows a six-digit code.
@@ -198,9 +198,9 @@ This visual audit reviewed all 78 pages of the PDF. “Partial” means the rout
 | 7–9 | Forgot password / reset password | Routes and auth calls exist; visual details need comparison against the PDF |
 | 10 | Role and access explanation | Not implemented as a dedicated screen |
 | 11 | Student home dashboard | Partial: green theme, summary, verified-change area and navigation exist; timetable/report data are empty states |
-| 12–13 | Verified update feed and update-card variants | Not implemented as a complete feed; no backend feed endpoint |
+| 12–13 | Verified update feed and update-card variants | Dedicated student feed screen and filters exist; update cards/data remain unavailable without publication API |
 | 14 | Full lecture-update detail | Not implemented; no update-detail endpoint |
-| 15–16 | Course/venue search and filter sheet | Search/filter controls are partial; no searchable academic data source |
+| 15–16 | Course/venue search and filter sheet | Dedicated academic search screen and lecture filter controls exist; result cards and filter sheet still need visual completion and an academic directory API |
 | 17 | Daily/weekly lecture timetable | Partial: date strip, day/week selector and status filters exist; lecture cards require timetable API |
 | 18 | Report overview / how it works | Implemented as a close structural overview with unavailable live metrics |
 | 19–23 | Three-step report wizard, evidence, final review and submission receipt | Three-step frontend wizard now exists; evidence is local-only and final action prepares a preview, not a submission |
@@ -210,7 +210,7 @@ This visual audit reviewed all 78 pages of the PDF. “Partial” means the rout
 | 33 | Academic integrity / publication splash | Not implemented as a dedicated screen |
 | 34–35 | Reviewer dashboard and review queue | Routes exist as structural placeholders; no live queue, conflict detection, reviewer metrics or actions |
 
-The mobile bottom navigation already follows the reference's five student destinations. The remaining work is primarily screen-level visual parity and the backend-dependent data/actions listed above.
+The mobile bottom navigation already follows the reference's five student destinations. Desktop navigation now includes dedicated Find a Class and Verified Updates destinations. The dashboard search opens the dedicated academic search route, and the dashboard verified-change panel links to the student update feed. The remaining work is primarily screen-level visual parity and the backend-dependent data/actions listed above.
 
 The remaining reference pages are mapped below. This is a coverage audit, not a claim that the current frontend reproduces every screen.
 
