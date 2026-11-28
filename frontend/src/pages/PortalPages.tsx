@@ -33,6 +33,31 @@ function SearchBar({ value, onChange, placeholder }: {
   return <label className="portal-search"><Search size={18} /><input value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} /></label>;
 }
 
+export function SearchPage() {
+  const [searchParams] = useSearchParams();
+  const [query, setQuery] = useState(searchParams.get('query') || '');
+  const [category, setCategory] = useState('all');
+
+  return <div className="portal-page scope-search-page">
+    <PageHeader title="Find your next class" description="Search courses, lecturers and campus teaching venues." />
+    <Card className="scope-search-hero">
+      <label className="portal-search"><Search size={19} /><input autoFocus value={query} onChange={event => setQuery(event.target.value)} placeholder="Course code, title, lecturer or hall..." /></label>
+      <div className="scope-search-hints"><span>Try a course code</span><span>CSC 201</span><span>LT 4</span><span>Lecturer surname</span></div>
+    </Card>
+    <div className="scope-search-tabs">
+      {[
+        ['all', 'All results'],
+        ['courses', 'Courses'],
+        ['lecturers', 'Lecturers'],
+        ['venues', 'Venues'],
+      ].map(([key, label]) => <button type="button" key={key} className={category === key ? 'is-active' : ''} onClick={() => setCategory(key)}>{label}</button>)}
+    </div>
+    <div className="scope-search-result-heading"><strong>{query.trim() ? 'Matching university records' : 'Search RSU records'}</strong><span>Verified directory unavailable</span></div>
+    <Card><EmptyPanel icon={Search} title={query.trim() ? 'Search results are not connected' : 'Start with a course, lecturer or venue'} description={query.trim() ? 'Your search term is ready. Matching courses, staff and venue records will appear after the academic directory API is connected.' : 'Search by course code (for example CSC 201), course title, lecturer surname or venue name.'} /></Card>
+    <div className="scope-search-trust"><ShieldCheck size={17} /><p>Official results will be sourced from the university academic directory and verified timetable service. No sample records are presented as real RSU data.</p></div>
+  </div>;
+}
+
 export function LecturesPage() {
   const [searchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get('query') || '');
