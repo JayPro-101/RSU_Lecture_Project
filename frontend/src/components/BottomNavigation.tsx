@@ -5,7 +5,6 @@ import {
   PlusCircle,
   ClipboardList,
   UserRound,
-  ShieldCheck,
   FileCheck2,
   Users,
 } from 'lucide-react';
