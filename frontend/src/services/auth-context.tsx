@@ -1,4 +1,3 @@
-
 import {
   createContext,
   useCallback,
@@ -35,12 +34,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const [isLoading, setIsLoading] = useState(true);
 
   const refreshUser = useCallback(async () => {
-    const token = await authService.refresh();
-
-    if (token) {
-      const currentUser = await authService.getCurrentUser();
-      setUser(currentUser);
-    }
+    await authService.refresh();
+    const currentUser = await authService.getCurrentUser();
+    setUser(currentUser);
   }, []);
 
   useEffect(() => {
@@ -90,8 +86,12 @@ export function AuthProvider({ children }: AuthProviderProps) {
   };
 
   const logout = async () => {
-    await authService.logout();
-    setUser(null);
+    try {
+      await authService.logout();
+    } finally {
+      // Clear the local session even if the network request fails.
+      setUser(null);
+    }
   };
 
   return (
