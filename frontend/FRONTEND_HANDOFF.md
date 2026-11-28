@@ -53,8 +53,8 @@ The refresh cookie is named `rsu_refresh_token`, scoped to `/auth`, and requires
 
 | Method | Endpoint | Access | Request payload | Frontend status |
 |---|---|---|---|---|
-| GET | `/users/me` | Authenticated | — | Must be wired to profile screen |
-| PATCH | `/users/me` | Authenticated | `{ displayName }` | Must be wired to profile screen |
+| GET | `/users/me` | Authenticated | — | Connected to profile screen |
+| PATCH | `/users/me` | Authenticated | `{ displayName }` | Connected to profile editor |
 | GET | `/users/:id` | Platform admin / student moderator | — | No corresponding UI integration yet |
 | PATCH | `/users/:id/status` | Platform admin | `{ status }` | No corresponding UI integration yet |
 
@@ -86,12 +86,12 @@ The frontend must not invent successful responses or display hard-coded sample u
 ## 4. Current frontend route inventory
 
 - Public/auth: `/login`, `/register`, `/verify-email`, `/resend-verification`, `/forgot-password`, `/reset-password`.
-- Student portal: `/dashboard`, `/lectures`, `/venues`, `/reports`, `/notifications`, `/profile`, `/settings`.
-- Reviewer: `/reviewer`, `/reviewer/queue`, `/reviewer/reports/:reportId`.
+- Student portal: `/dashboard`, `/lectures`, `/venues`, `/reports`, `/my-reports`, `/notifications`, `/profile`, `/settings`.
+- Reviewer: `/reviewer`, `/reviewer/queue`, `/reviewer/published`, `/reviewer/reports/:reportId`.
 - Admin: `/admin/reviewers`.
 - Utility: `/unauthorized`, 404 fallback.
 
-The existence of a route does not mean the corresponding Figma flow or backend integration is complete. Current report submission is a local preview; notification, timetable and venue pages show explicit unavailable states; settings are local-only; reviewer decisions are disabled without APIs.
+The profile screen now reads and updates display name through the existing user endpoints. The existence of a route does not mean the corresponding Figma flow or backend integration is complete. Current report submission is a local preview; notification, timetable and venue pages show explicit unavailable states; settings are local-only; reviewer decisions are disabled without APIs.
 
 ## 5. Handoff acceptance checklist
 
