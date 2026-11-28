@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router';
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useAuth } from '../services/auth-context';
 import {
   Search,
@@ -18,7 +18,7 @@ const DashboardPage = () => {
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
 
-  function handleSearch(event: React.FormEvent<HTMLFormElement>) {
+  function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const query = search.trim();
     navigate(query ? `/lectures?query=${encodeURIComponent(query)}` : '/lectures');
