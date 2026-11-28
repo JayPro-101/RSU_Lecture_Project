@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router';
 import {
-  LayoutDashboard, CalendarDays, MapPin, FileText, Bell, Settings,
+  LayoutDashboard, CalendarDays, MapPin, FileText, Bell, Settings, Rss,
   GraduationCap, UserRound, ShieldCheck, Users, X,
 } from 'lucide-react';
 import { useAuth } from '../services/auth-context';
@@ -15,6 +15,7 @@ export default function Sidebar({ isOpen = false, onClose }: SidebarProps) {
   const navigationItems = [
     { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
     { label: 'Lecture Schedule', path: '/lectures', icon: CalendarDays },
+    { label: 'Verified Updates', path: '/updates', icon: Rss },
     { label: 'Venues', path: '/venues', icon: MapPin },
     { label: 'Reports', path: '/reports', icon: FileText },
     { label: 'Notifications', path: '/notifications', icon: Bell },
