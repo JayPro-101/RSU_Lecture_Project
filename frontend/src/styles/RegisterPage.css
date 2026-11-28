@@ -108,3 +108,17 @@
     padding: 28px 22px;
   }
 }
+
+.register-progress{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
+.register-progress>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#315d45;font-size:10px;font-weight:700}
+.register-progress small{color:#809487;font-size:9px;font-weight:500}
+.register-progress__track{height:4px;overflow:hidden;border-radius:10px;background:#e2eee5}
+.register-progress__track span{display:block;width:50%;height:100%;border-radius:10px;background:#006341}
+.register-academic-fields{display:flex;flex-direction:column;gap:11px;padding:13px;border:1px solid #e0eee4;border-radius:11px;background:#f7fcf8}
+.register-academic-fields h3{margin:0;color:#294c38;font-size:12px}
+.register-academic-fields label{display:flex;min-width:0;flex-direction:column;gap:5px;color:#506b5a;font-size:10px;font-weight:650}
+.register-academic-fields input,.register-academic-fields select{width:100%;min-width:0;min-height:37px;padding:8px 10px;border:1px solid #e1ece4;border-radius:8px;background:#edf6ef;color:#819487;font:inherit;font-size:10px}
+.register-academic-fields input:disabled,.register-academic-fields select:disabled{cursor:not-allowed;opacity:1}
+.register-academic-fields p{margin:0;color:#839589;font-size:9px;line-height:1.5}
+.register-academic-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:480px){.register-academic-grid{grid-template-columns:1fr}}
