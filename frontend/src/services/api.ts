@@ -1,4 +1,3 @@
-
 import { env } from '../config/env';
 
 export class ApiError extends Error {
@@ -17,6 +16,16 @@ interface ApiRequestOptions extends Omit<RequestInit, 'body'> {
   body?: unknown;
 }
 
+let currentAccessToken: string | null = null;
+
+/**
+ * Keeps the shared API client in sync with the in-memory access token.
+ * The refresh token remains in the httpOnly cookie managed by the backend.
+ */
+export function setApiAccessToken(token: string | null): void {
+  currentAccessToken = token;
+}
+
 async function request<T>(
   endpoint: string,
   options: ApiRequestOptions = {}
@@ -24,16 +33,29 @@ async function request<T>(
   const { body, headers, ...requestOptions } = options;
 
   const isFormData = body instanceof FormData;
+  const requestHeaders = new Headers(headers);
+
+  if (!isFormData && !requestHeaders.has('Content-Type')) {
+    requestHeaders.set('Content-Type', 'application/json');
+  }
+
+  // Refresh is authenticated by the httpOnly refresh cookie, not the
+  // potentially expired access token. All other protected calls receive
+  // the current bearer token unless the caller explicitly supplied one.
+  if (
+    currentAccessToken &&
+    endpoint !== '/auth/refresh' &&
+    !requestHeaders.has('Authorization')
+  ) {
+    requestHeaders.set('Authorization', `Bearer ${currentAccessToken}`);
+  }
 
   const response = await fetch(
     `${env.apiUrl}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`,
     {
       ...requestOptions,
       credentials: 'include',
-      headers: {
-        ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
-        ...headers,
-      },
+      headers: requestHeaders,
       body:
         body === undefined
           ? undefined
@@ -44,7 +66,6 @@ async function request<T>(
   );
 
   const contentType = response.headers.get('content-type');
-
   let data: unknown = null;
 
   if (contentType?.includes('application/json')) {
