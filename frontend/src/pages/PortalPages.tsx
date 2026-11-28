@@ -113,7 +113,7 @@ export function ReportsPage() {
     </div>
     <Card className="scope-report-search">
       <h2>Which lecture changed?</h2>
-      <SearchBar value="" onChange={() => undefined} placeholder="Search course code" />
+      <label className="portal-search"><Search size={18} /><input disabled placeholder="Course search available when timetable data is connected" /></label>
       <p>Start by identifying the course. You can add the details and supporting proof in the next step.</p>
     </Card>
     <Card className="scope-report-steps">
