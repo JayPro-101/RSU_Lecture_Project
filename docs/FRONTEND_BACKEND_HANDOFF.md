@@ -183,3 +183,33 @@ These are frontend implementation tasks unless they require new backend fields/e
 - [ ] TypeScript and production build workflow passes on the final handoff commit.
 
 **Current assessment:** the auth/profile integration has defined backend contracts and the shared token handling has been corrected in the frontend. The academic, reporting, notification and reviewer connectors cannot be called working yet because the corresponding backend modules/endpoints are not present in the current backend application module.
+
+
+## 8. SCOPE screen-by-screen parity audit (PDF pages 1–35)
+
+This first visual pass reviewed the first 35 pages of the 78-page PDF. “Partial” means the route or interaction exists but the current screen is not yet a complete visual/functional match.
+
+| SCOPE PDF page(s) | Reference screen | Current frontend state |
+|---|---|---|
+| 1–3 | Product intro / landing / account-type choice | Not implemented as a dedicated public flow |
+| 4 | Student registration with academic identity | Registration exists; matric/faculty/department/level are disabled pending backend support |
+| 5 | Six-digit email verification | Token-link verification exists; OTP screen is not implemented because backend accepts a token |
+| 6 | Student / faculty reviewer sign-in | Login exists with portal selector; matric-ID sign-in and staff access-token field are not supported by current backend |
+| 7–9 | Forgot password / reset password | Routes and auth calls exist; visual details need comparison against the PDF |
+| 10 | Role and access explanation | Not implemented as a dedicated screen |
+| 11 | Student home dashboard | Partial: green theme, summary, verified-change area and navigation exist; timetable/report data are empty states |
+| 12–13 | Verified update feed and update-card variants | Not implemented as a complete feed; no backend feed endpoint |
+| 14 | Full lecture-update detail | Not implemented; no update-detail endpoint |
+| 15–16 | Course/venue search and filter sheet | Search/filter controls are partial; no searchable academic data source |
+| 17 | Daily/weekly lecture timetable | Partial: date strip, day/week selector and status filters exist; lecture cards require timetable API |
+| 18 | Report overview / how it works | Implemented as a close structural overview with unavailable live metrics |
+| 19–23 | Three-step report wizard, evidence, final review and submission receipt | Three-step frontend wizard now exists; evidence is local-only and final action prepares a preview, not a submission |
+| 24 | Offline encrypted report draft | Not implemented; do not claim encrypted local draft storage |
+| 25–31 | My reports, report detail, queue status, clarification reply, approved/rejected outcomes | Not implemented beyond placeholder report history; requires report/review APIs |
+| 32 | Dedicated staff reviewer sign-in | Not implemented; current shared login does not match this separate staff credential screen |
+| 33 | Academic integrity / publication splash | Not implemented as a dedicated screen |
+| 34–35 | Reviewer dashboard and review queue | Routes exist as structural placeholders; no live queue, conflict detection, reviewer metrics or actions |
+
+The mobile bottom navigation already follows the reference's five student destinations. The remaining work is primarily screen-level visual parity and the backend-dependent data/actions listed above.
+
+The visual parity audit is not yet complete for PDF pages 36–78. Review those pages before declaring the entire reference reproduced.
