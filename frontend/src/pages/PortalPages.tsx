@@ -1,5 +1,5 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import {
   CalendarDays, MapPin, FileText, Bell, Settings, Search,
   Plus, Clock3, ShieldCheck, ClipboardCheck, Users, Filter,
@@ -351,10 +351,62 @@ export function NotificationsPage() {
 }
 
 export function MyReportsPage() {
-  return <div className="portal-page">
-    <PageHeader title="My reports" description="Track the reports you have submitted and see their verification progress." />
-    <PageNotice>Your report history will appear here when the report-management API is available. No report records are being fabricated.</PageNotice>
-    <Card><EmptyPanel icon={ClipboardCheck} title="Your reports will appear here" description="After report services are connected, you will be able to review submission dates, verification status, reviewer feedback and publication outcomes." action={<Link className="portal-text-link" to="/reports">Create a report <ChevronRight size={16} /></Link>} /></Card>
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState('all');
+
+  return <div className="portal-page scope-my-reports">
+    <PageHeader title="My reports" description="Track reports you have submitted and follow their verification progress." actions={<Link className="portal-button" to="/reports/new"><Plus size={16} /> New report</Link>} />
+    <PageNotice>Report history is not connected yet. These search and status controls are ready for the report API, but no records have been loaded from the server.</PageNotice>
+    <Card className="portal-toolbar">
+      <SearchBar value={query} onChange={setQuery} placeholder="Search by report ID, course or description" />
+      <label className="portal-filter-label">Status
+        <select className="portal-select" value={status} onChange={event => setStatus(event.target.value)}>
+          <option value="all">All statuses</option>
+          <option value="submitted">Submitted</option>
+          <option value="in_review">In review</option>
+          <option value="needs_information">Needs information</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Not approved</option>
+        </select>
+      </label>
+    </Card>
+    <div className="scope-report-list-summary">
+      <div><strong>Report history</strong><span>{status === 'all' ? 'All statuses' : status.replaceAll('_', ' ')}{query.trim() ? ` · Search: ${query.trim()}` : ''}</span></div>
+      <span className="portal-coming-soon">Awaiting report service</span>
+    </div>
+    <Card>
+      <EmptyPanel icon={ClipboardCheck} title="No report records loaded" description="This is not a confirmation that you have no reports. Your submitted reports, dates, current status and reviewer feedback will appear when the authenticated report-history endpoint is connected." action={<Link className="portal-button" to="/reports/new">Create a report <ChevronRight size={16} /></Link>} />
+    </Card>
+    <div className="scope-report-status-guide">
+      <h2>How report status works</h2>
+      <div><span className="scope-report-status-dot scope-report-status-dot--submitted" /><p><strong>Submitted</strong><small>Received by the report service and waiting for assignment</small></p></div>
+      <div><span className="scope-report-status-dot scope-report-status-dot--review" /><p><strong>In review</strong><small>An authorised reviewer is checking the details and evidence</small></p></div>
+      <div><span className="scope-report-status-dot scope-report-status-dot--info" /><p><strong>Needs information</strong><small>The reviewer has requested clarification from the reporter</small></p></div>
+      <div><span className="scope-report-status-dot scope-report-status-dot--approved" /><p><strong>Approved</strong><small>The report has passed review; publication is a separate authorised step</small></p></div>
+      <div><span className="scope-report-status-dot scope-report-status-dot--rejected" /><p><strong>Not approved</strong><small>The reviewer did not approve the reported change</small></p></div>
+    </div>
+  </div>;
+}
+
+export function ReportDetailPage() {
+  const { reportId } = useParams();
+
+  return <div className="portal-page scope-report-detail">
+    <PageHeader title="Report details" description="Review the information and verification history for a submitted report." actions={<Link className="portal-button portal-button--secondary" to="/my-reports"><ChevronRight size={16} /> Back to my reports</Link>} />
+    <PageNotice>The report-detail API is not available. The identifier in this URL is not proof that a matching report exists, and no report data or reviewer decision is being displayed.</PageNotice>
+    <Card className="scope-report-detail__identity">
+      <div className="scope-report-detail__icon"><FileText size={21} /></div>
+      <div><span>REQUESTED REPORT IDENTIFIER</span><strong>{reportId || 'Not provided'}</strong><small>Server record not found because report services are not connected</small></div>
+      <span className="portal-coming-soon">Not loaded</span>
+    </Card>
+    <Card>
+      <EmptyPanel icon={ClipboardCheck} title="Report details are unavailable" description="When the report API is connected, this page will show the submitted course and change details, evidence references, current status, reviewer feedback and a timestamped audit history." action={<Link className="portal-text-link" to="/my-reports">Return to report history <ChevronRight size={16} /></Link>} />
+    </Card>
+    <div className="scope-report-detail-grid">
+      <Card><h2>Report information</h2><p>Course, change type, affected date, previous and proposed details, description and evidence.</p></Card>
+      <Card><h2>Review activity</h2><p>Assignment, clarification requests, reviewer notes and decision timestamps, once returned by the server.</p></Card>
+      <Card><h2>Publication record</h2><p>Any approved timetable update and its publication reference, kept separate from report approval.</p></Card>
+    </div>
   </div>;
 }
 
