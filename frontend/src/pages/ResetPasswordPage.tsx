@@ -40,7 +40,7 @@ const ResetPasswordPage = () => {
     setLoading(true);
 
     try {
-      await authService.resetPassword(token, password);
+      await authService.resetPassword({ token, newPassword: password });
       setSuccess(true);
     } catch (err) {
       setError(
