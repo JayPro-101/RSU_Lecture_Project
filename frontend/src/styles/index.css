@@ -95,3 +95,5 @@ svg {
   color: #ffffff;
   background: var(--primary);
 }
+
+@import './FigmaTheme.css';
