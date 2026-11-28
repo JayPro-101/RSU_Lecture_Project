@@ -512,24 +512,96 @@ export function SettingsPage() {
 }
 
 export function ReviewerDashboardPage() {
-  return <div className="portal-page"><PageHeader title="Reviewer workspace" description="Review submitted timetable discrepancies within your assigned academic scope." /><PageNotice>Reviewer queues and published statistics are not yet backed by report and timetable services.</PageNotice><div className="portal-metrics"><Metric label="Pending review" value="—" icon={ClipboardCheck} detail="Queue not connected" /><Metric label="In review" value="—" icon={Clock3} detail="No review records loaded" /><Metric label="Published updates" value="—" icon={CheckCircle2} detail="Publication feed unavailable" /></div><Card><EmptyPanel icon={ShieldCheck} title="No review tasks loaded" description="Reports assigned to your reviewer scope will appear here once the review workflow is implemented." action={<Link className="portal-text-link" to="/reviewer/queue">Open review queue <ChevronRight size={16} /></Link>} /></Card></div>;
+  const workflow = [
+    { number: '01', title: 'Open assigned report', detail: 'Review only items assigned to your authorised academic scope.' },
+    { number: '02', title: 'Check the source', detail: 'Compare the report details with the supplied announcement or evidence.' },
+    { number: '03', title: 'Record a recommendation', detail: 'Document the rationale for approval, clarification or rejection.' },
+    { number: '04', title: 'Authorised publication', detail: 'A permitted reviewer or administrator completes the server-controlled decision.' },
+  ];
+  return <div className="portal-page scope-review-workspace">
+    <PageHeader title="Reviewer workspace" description="Review submitted timetable discrepancies within your assigned academic scope." />
+    <PageNotice>Live assignments, report records and publication statistics are unavailable until the reviewer API is connected. No live queue status is being inferred.</PageNotice>
+    <div className="portal-metrics">
+      <Metric label="Pending review" value="—" icon={ClipboardCheck} detail="Awaiting queue API" />
+      <Metric label="In review" value="—" icon={Clock3} detail="Awaiting assignment data" />
+      <Metric label="Published updates" value="—" icon={CheckCircle2} detail="Awaiting publication feed" />
+    </div>
+    <div className="scope-review-section-heading"><div><h2>Review workflow</h2><p>Standard review sequence</p></div><span className="portal-coming-soon">Preview</span></div>
+    <div className="scope-review-steps">{workflow.map(item => <Card key={item.number} className="scope-review-step"><span>{item.number}</span><div><strong>{item.title}</strong><p>{item.detail}</p></div></Card>)}</div>
+    <Card><EmptyPanel icon={ShieldCheck} title="No review tasks loaded" description="Reports assigned to your reviewer scope will appear here once the backend review workflow is implemented." action={<Link className="portal-text-link" to="/reviewer/queue">Open review queue <ChevronRight size={16} /></Link>} /></Card>
+  </div>;
 }
 
 export function ReviewQueuePage() {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('all');
-  return <div className="portal-page"><PageHeader title="Review queue" description="Inspect reports awaiting authorised academic verification." /><PageNotice>Queue records, reviewer assignments and report evidence are not available from the current backend.</PageNotice><Card className="portal-toolbar"><SearchBar value={query} onChange={setQuery} placeholder="Search report reference or course" /><select className="portal-select" value={status} onChange={e => setStatus(e.target.value)}><option value="all">All statuses</option><option value="pending">Pending</option><option value="review">Under review</option><option value="clarification">Needs clarification</option></select><span className="portal-filter-label"><Filter size={16} /> Assigned scope</span></Card><Card><EmptyPanel icon={ClipboardCheck} title="Review queue is empty" description="No report data has been loaded. This is not confirmation that there are no reports awaiting review at the university." /></Card></div>;
+  const statusLabels: Record<string, string> = { all: 'All statuses', pending: 'Pending', review: 'Under review', clarification: 'Needs clarification' };
+  const hasFilters = query.trim().length > 0 || status !== 'all';
+  return <div className="portal-page scope-review-workspace">
+    <PageHeader title="Review queue" description="Inspect reports awaiting authorised academic verification." />
+    <PageNotice>Queue records, reviewer assignments and report evidence are not available from the current backend. Filters are ready but cannot query records yet.</PageNotice>
+    <Card className="portal-toolbar">
+      <SearchBar value={query} onChange={setQuery} placeholder="Search report reference or course" />
+      <select className="portal-select" value={status} onChange={e => setStatus(e.target.value)} aria-label="Filter reports by status">
+        <option value="all">All statuses</option><option value="pending">Pending</option><option value="review">Under review</option><option value="clarification">Needs clarification</option>
+      </select>
+      <span className="portal-filter-label"><Filter size={16} /> Assigned scope</span>
+    </Card>
+    {hasFilters && <div className="scope-review-filter-summary"><span>Current view: <strong>{statusLabels[status]}</strong>{query.trim() ? <> · Search: <strong>{query.trim()}</strong></> : null}</span><button type="button" onClick={() => { setQuery(''); setStatus('all'); }}>Clear filters</button></div>}
+    <Card className="scope-review-queue-empty"><EmptyPanel icon={ClipboardCheck} title="Review queue is not connected" description="No report records have been loaded. This is not confirmation that there are no reports awaiting review at the university." /></Card>
+    <PageNotice>When the API is available, the queue will return only reports within the signed-in reviewer's server-assigned scope. Client-side filters will not replace server-side access checks.</PageNotice>
+  </div>;
 }
 
 export function ReviewDetailPage() {
   const [decision, setDecision] = useState('approve');
   const [notes, setNotes] = useState('');
-  return <div className="portal-page"><PageHeader title="Review report" description="Verify the submitted information and record a review decision." /><PageNotice>This is a review-form interface only. It cannot approve, reject or publish an academic timetable change until the backend review workflow exists.</PageNotice><Card><EmptyPanel icon={FileText} title="No report selected" description="Open a report from the review queue after report records are available." action={<Link className="portal-text-link" to="/reviewer/queue">Return to review queue <ChevronRight size={16} /></Link>} /></Card><Card className="portal-form-card"><h2 className="portal-card-title">Decision form preview</h2><form className="portal-form" onSubmit={e => e.preventDefault()}><label>Proposed decision<select value={decision} onChange={e => setDecision(e.target.value)}><option value="approve">Recommend approval</option><option value="clarification">Request clarification</option><option value="reject">Recommend rejection</option></select></label><label>Verification notes<textarea rows={4} value={notes} onChange={e => setNotes(e.target.value)} placeholder="Record the evidence checked and the reason for your recommendation." /></label><button className="portal-button" type="button" disabled><ShieldCheck size={17} /> Decision action unavailable</button></form></Card></div>;
+  const [sourceChecked, setSourceChecked] = useState(false);
+  const [detailsChecked, setDetailsChecked] = useState(false);
+  const [scopeChecked, setScopeChecked] = useState(false);
+  const checksComplete = sourceChecked && detailsChecked && scopeChecked;
+  return <div className="portal-page scope-review-workspace">
+    <PageHeader title="Review report" description="Verify the submitted information and record a review recommendation." />
+    <PageNotice>This screen is a local review-workspace preview. It does not load evidence or submit a decision. Approval, rejection and publication must be enforced by the backend.</PageNotice>
+    <Card><EmptyPanel icon={FileText} title="No report selected" description="A report reference and its authorised record must be loaded from the review API before a decision can be made." action={<Link className="portal-text-link" to="/reviewer/queue">Return to review queue <ChevronRight size={16} /></Link>} /></Card>
+    <Card className="portal-form-card scope-review-decision">
+      <div className="scope-review-section-heading"><div><h2>Review checklist</h2><p>Use this checklist when a report is loaded</p></div><span className="portal-coming-soon">Local preview</span></div>
+      <div className="scope-review-checklist">
+        <label><input type="checkbox" checked={sourceChecked} onChange={e => setSourceChecked(e.target.checked)} /><span><strong>Source reviewed</strong><small>Check the original announcement or submitted source.</small></span></label>
+        <label><input type="checkbox" checked={detailsChecked} onChange={e => setDetailsChecked(e.target.checked)} /><span><strong>Change details compared</strong><small>Compare the reported and proposed timetable information.</small></span></label>
+        <label><input type="checkbox" checked={scopeChecked} onChange={e => setScopeChecked(e.target.checked)} /><span><strong>Academic scope confirmed</strong><small>Confirm the report belongs to the reviewer's assigned scope.</small></span></label>
+      </div>
+      <div className="scope-review-check-progress"><span>{[sourceChecked, detailsChecked, scopeChecked].filter(Boolean).length} of 3 checks completed</span><span>{checksComplete ? 'Checklist complete' : 'Checklist incomplete'}</span></div>
+      <form className="portal-form" onSubmit={e => e.preventDefault()}>
+        <label>Proposed recommendation<select value={decision} onChange={e => setDecision(e.target.value)}><option value="approve">Recommend approval</option><option value="clarification">Request clarification</option><option value="reject">Recommend rejection</option></select></label>
+        <label>Verification notes<textarea rows={5} maxLength={1200} value={notes} onChange={e => setNotes(e.target.value)} placeholder="Record the source checked, discrepancies found and reason for your recommendation." /><small className="scope-review-character-count">{notes.length}/1200 characters</small></label>
+        <div className="scope-review-action-note"><LockKeyhole size={16} /><span>Decision submission is disabled until the backend provides a report, reviewer assignment, evidence access and audited decision endpoint.</span></div>
+        <button className="portal-button" type="button" disabled><ShieldCheck size={17} /> Decision submission unavailable</button>
+      </form>
+    </Card>
+  </div>;
 }
 
 export function AdminReviewersPage() {
   const [query, setQuery] = useState('');
-  return <div className="portal-page"><PageHeader title="Reviewer administration" description="Manage authorised reviewer access and assigned scopes." /><PageNotice>Reviewer management requires secure administration endpoints. No staff directory or access grants are being simulated.</PageNotice><div className="portal-metrics"><Metric label="Active reviewers" value="—" icon={Users} detail="Directory unavailable" /><Metric label="Pending access requests" value="—" icon={Clock3} detail="Request service unavailable" /><Metric label="Inactive assignments" value="—" icon={LockKeyhole} detail="Assignment data unavailable" /></div><Card className="portal-toolbar"><SearchBar value={query} onChange={setQuery} placeholder="Search reviewer name, staff ID or faculty" /><button className="portal-button" type="button" disabled><Plus size={17} /> Add reviewer</button></Card><Card><EmptyPanel icon={Users} title="Reviewer directory not connected" description="Platform administrators will be able to inspect reviewer accounts, assign department or course scopes and manage publication permissions after the administration API is implemented." /></Card></div>;
+  return <div className="portal-page scope-review-workspace">
+    <PageHeader title="Reviewer administration" description="Manage authorised reviewer access and assigned academic scopes." />
+    <PageNotice>Reviewer management requires secure administration endpoints. No staff directory, access grants or permission changes are being simulated.</PageNotice>
+    <div className="portal-metrics">
+      <Metric label="Active reviewers" value="—" icon={Users} detail="Directory unavailable" />
+      <Metric label="Pending access requests" value="—" icon={Clock3} detail="Request service unavailable" />
+      <Metric label="Inactive assignments" value="—" icon={LockKeyhole} detail="Assignment data unavailable" />
+    </div>
+    <Card className="portal-toolbar"><SearchBar value={query} onChange={setQuery} placeholder="Search reviewer name, staff ID or faculty" /><button className="portal-button" type="button" disabled><Plus size={17} /> Add reviewer</button></Card>
+    {query.trim() && <div className="scope-review-filter-summary"><span>Directory search: <strong>{query.trim()}</strong></span><span>Waiting for reviewer directory API</span></div>}
+    <div className="scope-review-section-heading"><div><h2>Access boundaries</h2><p>Permissions must be assigned and enforced by the server</p></div></div>
+    <div className="scope-review-permission-grid">
+      <Card><ShieldCheck size={20} /><strong>Review reports</strong><p>Scoped reviewers may inspect reports assigned to their approved department or course scope.</p></Card>
+      <Card><CheckCircle2 size={20} /><strong>Publish verified updates</strong><p>Publication permission must be explicit and separate from the ability to review a report.</p></Card>
+      <Card><LockKeyhole size={20} /><strong>Manage reviewer access</strong><p>Only platform administrators may grant or revoke reviewer roles and assignments.</p></Card>
+    </div>
+    <Card><EmptyPanel icon={Users} title="Reviewer directory not connected" description="The backend must provide a staff directory, scoped assignments, role changes and an audit trail before this page can manage reviewer access." /></Card>
+  </div>;
 }
 
 export function UnauthorizedPage() {
