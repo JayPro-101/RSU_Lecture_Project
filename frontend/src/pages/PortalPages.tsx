@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import {
   CalendarDays, MapPin, FileText, Bell, Settings, Search,
@@ -160,7 +160,7 @@ export function ReportCreatePage() {
     { value: 'CLASS_UPDATE', label: 'Class update', detail: 'A notice, test or practical requirement.' },
   ];
 
-  function handleEvidenceChange(event: React.ChangeEvent<HTMLInputElement>) {
+  function handleEvidenceChange(event: ChangeEvent<HTMLInputElement>) {
     const selected = event.target.files?.[0];
     setError('');
     if (!selected) {
