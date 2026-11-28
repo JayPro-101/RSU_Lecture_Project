@@ -252,3 +252,10 @@ The remaining reference pages are mapped below. This is a coverage audit, not a 
 The PDF contains advanced concepts such as cryptographic publication ledgers, hardware-backed reviewer credentials, biometric login, geofenced evidence, AI document checks, SMS/push broadcast, offline AES-encrypted drafts and automated sync. These are design references only. The current backend source does not implement these systems. Do not display them as operational or promise them to users until the backend/security architecture, providers, threat model and tests exist.
 
 The current backend Prisma schema includes a `ReviewerAssignment` model, but the application module currently imports no reviewer-management, report, timetable, venue, notification or publication module. A data model alone is not a working API.
+
+
+## 9. Reviewer workspace frontend update
+
+The reviewer dashboard now presents the four-stage review workflow without inventing queue metrics or assignments. The queue has functional local search/status controls and a clear-filter action, while explicitly identifying that no server records are loaded. The report-detail screen includes a local review checklist, recommendation selector and notes character count; decision submission remains disabled. Reviewer administration now explains the separate review, publication and platform-administration permission boundaries. These controls are frontend preparation only and do not grant permissions or perform review actions.
+
+Required backend contracts remain unchanged: reviewer-scoped queue retrieval, report/evidence detail, audited recommendation/decision submission, publication permission, reviewer directory, scoped assignment management and platform-admin-only role changes.
