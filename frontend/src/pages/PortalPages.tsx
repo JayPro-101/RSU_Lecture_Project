@@ -2,7 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import {
   CalendarDays, MapPin, FileText, Bell, Settings, Search,
-  Plus, Clock3, ShieldCheck, ClipboardCheck, Users, Filter, ArrowUpRight,
+  Plus, Clock3, ShieldCheck, ClipboardCheck, Users, Filter,
   AlertCircle, CheckCircle2, WifiOff, SlidersHorizontal,
   ChevronRight, UploadCloud, BookOpen, Building2, LockKeyhole, CircleHelp
 } from 'lucide-react';
