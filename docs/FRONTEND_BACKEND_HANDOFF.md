@@ -146,7 +146,7 @@ The following are **required API capabilities**, not existing routes. The backen
 
 ## 5. Integration requirements
 
-- Configure `VITE_API_URL` to the backend origin. The current local fallback is `http://localhost:3000`.
+- Configure `VITE_API_URL` to the backend origin. Development defaults to `http://localhost:3000`; production requires an explicit value and the shared API client now returns a clear configuration error instead of sending requests to a user's localhost.
 - Backend CORS must allow the exact frontend origin and `credentials: true`; do not use wildcard origin with credentials in production.
 - Cookie settings must match deployment topology. Cross-site deployments may require `SameSite=None; Secure` and HTTPS.
 - Keep the refresh token HttpOnly. Keep the access token in memory; do not persist it in localStorage/sessionStorage.
