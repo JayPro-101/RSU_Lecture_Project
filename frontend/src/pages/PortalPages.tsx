@@ -320,6 +320,35 @@ export function PublishedUpdatesPage() {
   </div>;
 }
 
+export function UpdatesPage() {
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState('all');
+
+  return <div className="portal-page scope-updates-page">
+    <PageHeader title="Verified updates" description="Official timetable changes reviewed by authorised RSU representatives." />
+    <div className="scope-updates-intro">
+      <div className="scope-updates-intro__icon"><ShieldCheck size={22} /></div>
+      <div><strong>Only verified information belongs here</strong><p>Student reports do not become official timetable changes until an authorised reviewer confirms and publishes them.</p></div>
+    </div>
+    <Card className="portal-toolbar">
+      <SearchBar value={query} onChange={setQuery} placeholder="Search course code, title or hall" />
+      <span className="scope-updates-live"><span /> Official feed</span>
+    </Card>
+    <div className="scope-updates-filters">
+      {[
+        ['all', 'All updates'],
+        ['venue', 'Venue changes'],
+        ['time', 'Time changes'],
+        ['cancelled', 'Cancellations'],
+        ['postponed', 'Postponements'],
+      ].map(([key, label]) => <button type="button" key={key} className={filter === key ? 'is-active' : ''} onClick={() => setFilter(key)}>{label}</button>)}
+    </div>
+    <div className="scope-updates-count"><strong>Verified update feed</strong><span>Live university data not connected</span></div>
+    <Card><EmptyPanel icon={ShieldCheck} title="No verified updates loaded" description={query ? 'No search results can be returned until the official timetable publication API is connected.' : 'Published venue changes, time changes, cancellations and notices will appear here after the backend publication feed is available.'} action={<Link className="portal-text-link" to="/lectures">View lecture schedule <ChevronRight size={16} /></Link>} /></Card>
+    <PageNotice>Filters and search are presentation controls only until the publication API supports these query parameters. No unverified student reports are displayed as official updates.</PageNotice>
+  </div>;
+}
+
 export function ProfilePage() {
   const { user, refreshUser } = useAuth();
   const [displayName, setDisplayName] = useState(user?.displayName || '');
