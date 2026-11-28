@@ -163,7 +163,7 @@ The current frontend has the correct high-level route families and green/mint th
 
 - A mobile bottom navigation already exists with Home, Lectures, Report, My reports and Profile; the desktop layout uses a sidebar. Final spacing, active-state and screen-by-screen visual comparison against the reference still needs review.
 - The dashboard is a simplified empty-state layout; the reference contains the active-term header, verified-change card, lecture summary, report progress and campus notice.
-- The lecture feed and update-detail screens still need their reference-specific card layouts. The timetable now has a seven-day week overview as well as the day view; both remain empty-state previews until timetable data exists. Student verified-updates and academic search screens have dedicated routes and filter/search controls, but cannot show results without backend services.
+- The lecture feed and update-detail screens still need their reference-specific card layouts. The timetable now has a seven-day week overview as well as the day view; both remain empty-state previews until timetable data exists. Student verified-updates and academic search screens have dedicated routes and filter/search controls, but cannot show results without backend services. Report history now has local search/status controls and a status guide, while a parameterised report-detail route is present; both remain unavailable until report APIs return authenticated records.
 - Report creation now has a three-step frontend wizard with change selection, details/evidence selection and final review. Evidence is selected locally only; no upload or report submission occurs until backend storage and report endpoints exist.
 - Registration academic fields are disabled because the backend does not accept/store them.
 - Verification is link-token based; the reference shows a six-digit code.
@@ -205,7 +205,7 @@ This visual audit reviewed all 78 pages of the PDF. “Partial” means the rout
 | 18 | Report overview / how it works | Implemented as a close structural overview with unavailable live metrics |
 | 19–23 | Three-step report wizard, evidence, final review and submission receipt | Three-step frontend wizard now exists; evidence is local-only and final action prepares a preview, not a submission |
 | 24 | Offline encrypted report draft | Not implemented; do not claim encrypted local draft storage |
-| 25–31 | My reports, report detail, queue status, clarification reply, approved/rejected outcomes | Not implemented beyond placeholder report history; requires report/review APIs |
+| 25–31 | My reports, report detail, queue status, clarification reply, approved/rejected outcomes | Report-history screen now has search/status controls and a status guide; parameterised report-detail route exists with unavailable-data state. Queue status, clarification exchange and outcomes still require report/review APIs |
 | 32 | Dedicated staff reviewer sign-in | Not implemented; current shared login does not match this separate staff credential screen |
 | 33 | Academic integrity / publication splash | Not implemented as a dedicated screen |
 | 34–35 | Reviewer dashboard and review queue | Routes exist as structural placeholders; no live queue, conflict detection, reviewer metrics or actions |
@@ -233,7 +233,7 @@ The remaining reference pages are mapped below. This is a coverage audit, not a 
 | 63 | Senate reviewer-access administration and reviewer directory | Admin route is a placeholder; backend has reviewer assignment data model but no reviewer administration controller/module |
 | 64 | Published feed empty state with official timetable fallback | Not implemented as a distinct published-feed empty state |
 | 65 | Backend/system error screen with trace reference and retry | Generic errors only; no dedicated system error route |
-| 66 | My reports zero-state and verification explainer | My reports has a basic empty state; visual details and report actions remain incomplete |
+| 66 | My reports zero-state and verification explainer | Report-history page now includes explicit not-loaded state, search/status controls, status guide and new-report action; server records and detail links require report API |
 | 67 | Student-facing restricted-access explanation | Unauthorized route exists; needs reference-specific content and access request flow |
 | 68 | Registry sync/loading state | Not implemented as a dedicated sync state |
 | 69 | Search no-results state with suggestions | Search empty state and suggestions are not implemented |
