@@ -65,9 +65,10 @@ const RegisterPage = () => {
 
         <div className="register-heading">
           <h2>Create your account</h2>
-          <p>Enter your details to register as a student.</p>
+          <p>Set up your student portal account.</p>
         </div>
 
+        <div className="register-progress"><div><span>Step 1 of 2</span><small>Account details</small></div><div className="register-progress__track"><span /></div></div>
         <form onSubmit={handleSubmit} className="register-form">
           {error && (
             <div className="register-error" role="alert">
@@ -85,14 +86,25 @@ const RegisterPage = () => {
           />
 
           <Input
-            label="Email address"
+            label="Student email"
             type="email"
-            placeholder="you@example.com"
+            placeholder="you@student.rsu.edu.ng"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             leftIcon={<Mail size={18} />}
             required
           />
+
+          <div className="register-academic-fields">
+            <h3>Academic identity</h3>
+            <label>Matric number<input disabled placeholder="Enabled when academic registration API is available" /></label>
+            <div className="register-academic-grid">
+              <label>Faculty<input disabled placeholder="Faculty directory pending" /></label>
+              <label>Department<input disabled placeholder="Department directory pending" /></label>
+            </div>
+            <label>Current level<select disabled defaultValue=""><option value="">Academic profile service pending</option></select></label>
+            <p>These fields are shown in the SCOPE design but are not accepted by the current registration API. They are disabled so no information is falsely presented as saved.</p>
+          </div>
 
           <Input
             label="Password"
