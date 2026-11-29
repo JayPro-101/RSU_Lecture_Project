@@ -224,7 +224,7 @@ The remaining reference pages are mapped below. This is a coverage audit, not a 
 | 46, 58 | Notification center with urgent, verification, clarification, reversal and digest alerts | Notifications page is an empty-state placeholder; no notification service |
 | 47, 61 | Security settings, password change, 2FA, device/session management | Settings page is a UI preview; only logout-all exists in the current auth API; no password-change, 2FA or device-session listing endpoints |
 | 48, 59 | Full notification / urgent update detail with directions and delivery state | Not implemented as a detail route |
-| 49, 60 | Help, verification explanation, FAQs and student feedback form | Not implemented |
+| 49, 60 | Help, verification explanation, FAQs and student feedback form | Help centre with searchable/category-filtered FAQs and a student feedback preview route are implemented; feedback remains local-only until a submission API and privacy notice exist |
 | 50, 57 | Offline timetable/drafts, network sync, data saver, appearance and accessibility preferences | Settings contains appearance controls only as non-persisted UI; no offline storage/sync implementation |
 | 51, 56 | Full student profile editing, photo, phone verification, academic identity and rep role evidence | Profile supports display-name read/update only; other fields and uploads are not in the backend User DTO |
 | 52, 55 | Notification channel and per-course alert preferences, quiet hours and emergency override | Not implemented; no preferences API |
@@ -284,3 +284,12 @@ The notification centre now has local category filters, an explicit unavailable-
 A protected `/notifications/:notificationId` route now presents the notification identifier and the fields expected from a future authenticated detail endpoint. It does not assume that the identifier exists or belongs to the current user. Read-state changes, delivery retries, timestamps, channel details and notification content remain unavailable until the backend service is implemented.
 
 Backend requirements: authenticated per-user notification list/detail APIs, unread counts, mark-one/all-read operations, provider delivery receipts and retry history where supported, plus a defined realtime transport. Every read/write must enforce notification ownership server-side. Delivery state must distinguish provider acceptance from confirmed delivery; the frontend must not infer successful delivery from a queued or sent event.
+
+
+## 13. Student help centre and feedback frontend update
+
+The protected `/help` route now provides searchable FAQ content, topic filters, expandable answers and links to relevant portal areas. The protected `/feedback` route provides a topic selector, a character-limited feedback composer, minimum-length validation and a local preview. A Help Centre entry is available in the main sidebar.
+
+The FAQ content explains current feature limitations and avoids presenting disconnected timetable, report or notification services as operational. Feedback is not transmitted or persisted; the preview explicitly states that it remains in the browser view only.
+
+Backend/product requirements before launch: approve the FAQ content and official support contacts; provide a feedback submission endpoint, spam/rate limiting, privacy notice, retention policy and a clear response expectation. Do not collect passwords, verification codes or unnecessary sensitive personal information in feedback.
