@@ -33,6 +33,7 @@ import {
   ReviewDetailPage,
   AdminReviewersPage,
   UnauthorizedPage,
+  SystemStatusPage,
 } from './pages/PortalPages';
 
 const NotFoundPage = () => (
@@ -75,6 +76,7 @@ const App = () => (
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/unauthorized" element={<UnauthorizedPage />} />
+            <Route path="/system-status" element={<SystemStatusPage />} />
           </Route>
         </Route>
 
