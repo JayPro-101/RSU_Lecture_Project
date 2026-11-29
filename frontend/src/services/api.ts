@@ -17,6 +17,7 @@ interface ApiRequestOptions extends Omit<RequestInit, 'body'> {
 }
 
 let currentAccessToken: string | null = null;
+let refreshInFlight: Promise<string | null> | null = null;
 
 /**
  * Keeps the shared API client in sync with the in-memory access token.
@@ -26,9 +27,44 @@ export function setApiAccessToken(token: string | null): void {
   currentAccessToken = token;
 }
 
+export function getApiAccessToken(): string | null {
+  return currentAccessToken;
+}
+
+async function refreshAccessToken(): Promise<string | null> {
+  if (refreshInFlight) return refreshInFlight;
+  refreshInFlight = (async () => {
+    try {
+      const response = await fetch(`${env.apiUrl}/auth/refresh`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({}),
+      });
+      const payload: unknown = await response.json().catch(() => null);
+      const token = typeof payload === 'object' && payload !== null && 'data' in payload
+        ? (payload as { data?: { accessToken?: unknown } }).data?.accessToken
+        : null;
+      if (!response.ok || typeof token !== 'string' || !token) {
+        currentAccessToken = null;
+        return null;
+      }
+      currentAccessToken = token;
+      return token;
+    } catch {
+      currentAccessToken = null;
+      return null;
+    } finally {
+      refreshInFlight = null;
+    }
+  })();
+  return refreshInFlight;
+}
+
 async function request<T>(
   endpoint: string,
-  options: ApiRequestOptions = {}
+  options: ApiRequestOptions = {},
+  allowRefresh = true
 ): Promise<T> {
   if (!env.isApiConfigured) {
     throw new Error(
@@ -87,6 +123,17 @@ async function request<T>(
         ? String(data.message)
         : `Request failed with status ${response.status}`;
 
+    if (response.status === 401 && allowRefresh && endpoint !== '/auth/refresh') {
+      const refreshedToken = await refreshAccessToken();
+      if (refreshedToken) {
+        const retryHeaders = new Headers(headers);
+        retryHeaders.set('Authorization', `Bearer ${refreshedToken}`);
+        return request<T>(endpoint, { ...options, headers: retryHeaders }, false);
+      }
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new Event('scope:auth-expired'));
+      }
+    }
     throw new ApiError(message, response.status, data);
   }
 
