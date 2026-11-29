@@ -314,3 +314,30 @@ A protected `/offline` route now listens for browser `online` and `offline` even
 The root route now opens a public portal introduction at `/welcome`, with links to registration, sign-in and role guidance. The `/access-guide` page explains the intended responsibilities and permission boundaries for the four backend roles. The login page links to the guide and back to the portal overview.
 
 This does not add account-type registration or grant reviewer privileges. The current backend registration DTO creates a standard account and role assignment remains a server-side administrative process. The public landing copy identifies the portal's intended functions without claiming disconnected services are live.
+
+## 17. Final reference-state coverage additions
+
+The frontend now includes three additional reference destinations:
+
+- `/session-expired` provides a re-authentication destination and links to sign-in. It is not automatically triggered: inactivity tracking and centralized expired-token redirection are not implemented.
+- `/updates/:updateId` provides the official update-detail information structure. It does not assert that a record exists, is current or belongs to the signed-in user.
+- `/my-reports/:reportId/correction` provides a validated local correction preview linked from report detail. It does not load the original report, verify ownership, submit a correction or mutate server data.
+
+The report wizard now includes a duplicate-prevention reminder to check report history and verified updates before preparing another report. This is guidance only; there is no server-side duplicate detection or existing-report association. The reviewer detail screen explicitly states that automated/AI verification is unavailable and that an authorised human reviewer remains the decision authority. No AI result or automatic decision is simulated.
+
+### Remaining implementation and integration blockers
+
+These items cannot be completed as working connectors from the current backend contract:
+
+1. Timetable and academic directory: no course, lecturer, timetable or venue read APIs.
+2. Venue conflicts: no venue schedule, occupancy, capacity or conflict-check API; no alternative venue recommendation data.
+3. Report lifecycle: no report create/list/detail/correction/duplicate-detection/evidence-upload APIs.
+4. Notifications: no per-user notification list/detail/read/unread/realtime or delivery-provider APIs.
+5. Publication lifecycle: no published update list/detail/retraction API or auditable publication receipt.
+6. Reviewer operations: no assigned queue, evidence retrieval, decision submission, reviewer directory or assignment-management API.
+7. Automated verification: no AI verification service, confidence schema, human escalation contract or audit integration.
+8. Session renewal: refresh exists in the auth service, but the current auth context does not expose centralized refresh-failure routing or inactivity detection. The new page is a destination only.
+9. Offline mode: no encrypted local cache, offline draft persistence or safe synchronization protocol.
+10. Settings: no preference persistence, password-change, 2FA or device-session management endpoints.
+
+The frontend must not invent these APIs or claim that placeholder controls are operational. Backend implementation, agreed DTOs, staging credentials and end-to-end tests are required before these items can be marked integrated.
