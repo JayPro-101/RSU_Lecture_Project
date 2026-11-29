@@ -236,8 +236,8 @@ The remaining reference pages are mapped below. This is a coverage audit, not a 
 | 66 | My reports zero-state and verification explainer | Report-history page now includes explicit not-loaded state, search/status controls, status guide and new-report action; server records and detail links require report API |
 | 67 | Student-facing restricted-access explanation | Unauthorized route exists; needs reference-specific content and access request flow |
 | 68 | Registry sync/loading state | Not implemented as a dedicated sync state |
-| 69 | Search no-results state with suggestions | Search empty state and suggestions are not implemented |
-| 70 | Offline connection-lost screen and saved timetable access | Not implemented |
+| 69 | Search no-results state with suggestions | Search page now has suggested query chips, clear/search actions and an explicit no-live-results state; suggestions are examples only until the directory API exists |
+| 70 | Offline connection-lost screen and saved timetable access | Protected /offline route detects browser online/offline events, offers retry and timetable navigation, and clearly states that no offline timetable cache exists |
 | 71 | Reviewer queue empty-state / no pending reviews | Reviewer queue has a basic placeholder; no real queue state |
 | 72 | Report correction / validation errors | Not implemented; no report draft/update API |
 | 73 | Session timeout and re-authentication | No dedicated timeout screen or inactivity handling |
@@ -300,3 +300,10 @@ Backend/product requirements before launch: approve the FAQ content and official
 A protected `/system-status` route now provides a dedicated request-failure state, a page reload action and a return-to-dashboard link. It explicitly states that the operation has not been confirmed as successful and displays “Not provided by the server” when no diagnostic reference exists. It does not fabricate trace IDs, backend status or recovery results.
 
 The route is a reusable frontend destination for future error-boundary/API error handling. The application still needs a shared error boundary and agreed backend error/trace-reference contract before all runtime failures can be routed here automatically.
+
+
+## 15. Search no-results and connection status
+
+The academic search page now offers selectable example queries, an explicit search action, clear-search action and a no-live-results state. Search examples are labelled as examples, not verified RSU courses or venues. Search remains disconnected until the academic directory endpoint is agreed and implemented.
+
+A protected `/offline` route now listens for browser `online` and `offline` events, reports the current browser connectivity state, offers a page retry and links to the timetable. It explicitly states that no saved timetable cache or encrypted offline access is implemented. Do not treat browser connectivity as proof that the university API is available.
