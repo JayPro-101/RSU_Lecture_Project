@@ -33,6 +33,43 @@ function SearchBar({ value, onChange, placeholder }: {
   return <label className="portal-search"><Search size={18} /><input value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} /></label>;
 }
 
+
+export function WelcomePage() {
+  return <div className="portal-page scope-welcome-page">
+    <section className="scope-welcome-hero">
+      <div className="scope-welcome-brand"><span><BookOpen size={22} /></span><div><strong>RSU Lecture Hub</strong><small>Rivers State University</small></div></div>
+      <p className="scope-welcome-eyebrow">LECTURE INFORMATION PORTAL</p>
+      <h1>Stay informed.<br /><span>Stay on schedule.</span></h1>
+      <p className="scope-welcome-intro">A central place to view lecture information, find campus venues and follow academic updates verified by authorised university representatives.</p>
+      <div className="scope-welcome-actions"><Link className="portal-button" to="/register">Create student account <ChevronRight size={16} /></Link><Link className="portal-button portal-button--secondary" to="/login">Sign in</Link></div>
+      <div className="scope-welcome-footnote"><ShieldCheck size={16} /><span>Official changes should only be treated as confirmed after authorised verification and publication.</span></div>
+    </section>
+    <div className="scope-welcome-feature-grid">
+      <Card><CalendarDays size={21} /><h2>Lecture schedule</h2><p>Find timetable information and track approved lecture changes when the university data service is connected.</p></Card>
+      <Card><Search size={21} /><h2>Find a class</h2><p>Search academic courses, lecturers and teaching venues through the planned university directory.</p></Card>
+      <Card><ShieldCheck size={21} /><h2>Verified updates</h2><p>Distinguish official, reviewed changes from unverified reports and informal announcements.</p></Card>
+    </div>
+    <div className="scope-welcome-role-link"><span>Faculty or academic representative?</span><Link to="/access-guide">Understand portal roles and access <ChevronRight size={15} /></Link></div>
+    <PageNotice>Some portal services are still being connected. The current frontend does not claim to provide live timetable, venue, report or notification data until the relevant university services are available.</PageNotice>
+  </div>;
+}
+
+export function AccessGuidePage() {
+  const roles = [
+    { title: 'Student', detail: 'View lecture information, search academic records, follow verified updates and prepare reports about possible timetable changes.' },
+    { title: 'Student moderator', detail: 'May receive limited review responsibilities when explicitly assigned. Access is restricted to the scope granted by the university.' },
+    { title: 'Academic representative', detail: 'May review reports within an authorised academic scope. Review permission does not automatically grant publication or administrator access.' },
+    { title: 'Platform administrator', detail: 'Manages platform-level access and reviewer assignments. Administrative actions must be authenticated, authorised and audited by the backend.' },
+  ];
+  return <div className="portal-page scope-access-guide">
+    <PageHeader title="Roles and portal access" description="Understand what each account role is intended to do." actions={<Link className="portal-button portal-button--secondary" to="/welcome">Portal overview</Link>} />
+    <PageNotice>Your role is assigned by the university platform. Selecting a portal on the sign-in page does not grant additional permissions.</PageNotice>
+    <div className="scope-access-role-list">{roles.map((role,index) => <Card key={role.title}><div className="scope-access-role-list__number">{String(index+1).padStart(2,'0')}</div><div><h2>{role.title}</h2><p>{role.detail}</p></div></Card>)}</div>
+    <Card className="scope-access-security"><ShieldCheck size={22} /><div><h2>Access is enforced by the server</h2><p>Protected screens are not a substitute for backend permission checks. Every sensitive read and write must verify the signed-in user's role, assignment and ownership on the server.</p></div></Card>
+    <div className="scope-access-actions"><Link className="portal-button" to="/login">Continue to sign in <ChevronRight size={16} /></Link><Link className="portal-text-link" to="/help">Read the help centre <ChevronRight size={15} /></Link></div>
+  </div>;
+}
+
 export function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get('query') || '');
