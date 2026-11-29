@@ -336,8 +336,12 @@ These items cannot be completed as working connectors from the current backend c
 5. Publication lifecycle: no published update list/detail/retraction API or auditable publication receipt.
 6. Reviewer operations: no assigned queue, evidence retrieval, decision submission, reviewer directory or assignment-management API.
 7. Automated verification: no AI verification service, confidence schema, human escalation contract or audit integration.
-8. Session renewal: refresh exists in the auth service, but the current auth context does not expose centralized refresh-failure routing or inactivity detection. The new page is a destination only.
+8. Session renewal: the shared API client now attempts one cookie-based access-token refresh after a protected request receives HTTP 401, retries that request once, and signals the auth context to clear the session and route to `/session-expired` if renewal fails. There is no inactivity timer; a 401 response is the expiry signal.
 9. Offline mode: no encrypted local cache, offline draft persistence or safe synchronization protocol.
 10. Settings: no preference persistence, password-change, 2FA or device-session management endpoints.
 
 The frontend must not invent these APIs or claim that placeholder controls are operational. Backend implementation, agreed DTOs, staging credentials and end-to-end tests are required before these items can be marked integrated.
+
+### Authentication connector hardening
+
+The API client and auth service now share one in-memory access-token source. On a protected request returning HTTP 401, the client performs a single-flight refresh request using the httpOnly refresh cookie, updates the shared access token and retries the original request once. Concurrent 401 responses share the same refresh operation. If refresh fails, the client clears the access token and notifies the auth context, which clears the user session and routes protected pages to `/session-expired`. The refresh endpoint itself is excluded from automatic retry to prevent loops. This behavior still requires staging verification against the deployed backend's exact cookie, CORS and error-response configuration.
