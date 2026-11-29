@@ -13,6 +13,7 @@ interface AuthContextType {
   user: AuthUser | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  sessionExpired: boolean;
   login: (email: string, password: string) => Promise<AuthUser>;
   register: (
     email: string,
@@ -32,11 +33,21 @@ interface AuthProviderProps {
 export function AuthProvider({ children }: AuthProviderProps) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [sessionExpired, setSessionExpired] = useState(false);
 
   const refreshUser = useCallback(async () => {
     await authService.refresh();
     const currentUser = await authService.getCurrentUser();
     setUser(currentUser);
+  }, []);
+
+  useEffect(() => {
+    const handleSessionExpired = () => {
+      setUser(null);
+      setSessionExpired(true);
+    };
+    window.addEventListener('scope:auth-expired', handleSessionExpired);
+    return () => window.removeEventListener('scope:auth-expired', handleSessionExpired);
   }, []);
 
   useEffect(() => {
@@ -70,6 +81,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     });
 
     setUser(authenticatedUser);
+    setSessionExpired(false);
     return authenticatedUser;
   };
 
@@ -99,6 +111,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       value={{
         user,
         isAuthenticated: Boolean(user),
+        sessionExpired,
         isLoading,
         login,
         register,
