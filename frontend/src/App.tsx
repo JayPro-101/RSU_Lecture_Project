@@ -20,6 +20,9 @@ import {
   MyReportsPage,
   ReportDetailPage,
   ReportClarificationPage,
+  ReportCorrectionPage,
+  UpdateDetailPage,
+  SessionExpiredPage,
   PublishedUpdatesPage,
   UpdatesPage,
   NotificationsPage,
@@ -61,6 +64,7 @@ const App = () => (
         <Route path="/resend-verification" element={<ResendVerificationPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/session-expired" element={<SessionExpiredPage />} />
 
         <Route element={<ProtectedRoute />}>
           <Route element={<DashboardLayout />}>
@@ -68,12 +72,14 @@ const App = () => (
             <Route path="/lectures" element={<LecturesPage />} />
             <Route path="/search" element={<SearchPage />} />
             <Route path="/updates" element={<UpdatesPage />} />
+            <Route path="/updates/:updateId" element={<UpdateDetailPage />} />
             <Route path="/venues" element={<VenuesPage />} />
             <Route path="/reports" element={<ReportsPage />} />
             <Route path="/reports/new" element={<ReportCreatePage />} />
             <Route path="/my-reports" element={<MyReportsPage />} />
             <Route path="/my-reports/:reportId" element={<ReportDetailPage />} />
             <Route path="/my-reports/:reportId/clarification" element={<ReportClarificationPage />} />
+            <Route path="/my-reports/:reportId/correction" element={<ReportCorrectionPage />} />
             <Route path="/notifications" element={<NotificationsPage />} />
             <Route path="/notifications/:notificationId" element={<NotificationDetailPage />} />
             <Route path="/help" element={<HelpCentrePage />} />
