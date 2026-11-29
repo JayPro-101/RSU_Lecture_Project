@@ -282,3 +282,39 @@
 .scope-offline-card__limitation{display:flex;align-items:flex-start;gap:9px;max-width:500px;padding:13px;border:1px solid #e5ede7;border-radius:10px;background:#fafcfb;color:#718579;text-align:left;font-size:10px;line-height:1.6}
 .scope-offline-card__limitation svg{flex:none;color:#6d8b78}
 @media(max-width:600px){.scope-offline-card{padding:24px 16px}.scope-offline-card__actions{width:100%;flex-direction:column}.scope-offline-card__actions>*{justify-content:center}}
+
+
+/* Public portal introduction and role-access explainer */
+.scope-welcome-page,.scope-access-guide{max-width:1040px;margin:0 auto;width:100%}
+.scope-welcome-hero{position:relative;overflow:hidden;padding:clamp(24px,5vw,52px);border-radius:22px;background:linear-gradient(135deg,#073f2d 0%,#006341 58%,#16865d 100%);color:#fff}
+.scope-welcome-brand{display:flex;align-items:center;gap:11px;margin-bottom:clamp(34px,6vw,64px)}
+.scope-welcome-brand>span{display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff45;border-radius:13px;background:#ffffff18}
+.scope-welcome-brand strong,.scope-welcome-brand small{display:block}
+.scope-welcome-brand strong{font-size:14px}
+.scope-welcome-brand small{margin-top:3px;color:#d4e8dc;font-size:10px}
+.scope-welcome-eyebrow{margin:0 0 12px;color:#c7ead4;font-size:10px;font-weight:800;letter-spacing:1.8px}
+.scope-welcome-hero h1{margin:0;font-size:clamp(34px,6vw,58px);line-height:1.06;letter-spacing:-1.8px}
+.scope-welcome-hero h1 span{color:#b7e7c8}
+.scope-welcome-intro{max-width:590px;margin:18px 0 22px;color:#e0f0e5;font-size:13px;line-height:1.8}
+.scope-welcome-actions{display:flex;gap:10px;flex-wrap:wrap}
+.scope-welcome-hero .portal-button--secondary{border-color:#ffffff60;background:#ffffff12;color:#fff}
+.scope-welcome-footnote{display:flex;align-items:flex-start;gap:9px;max-width:650px;margin-top:28px;padding-top:18px;border-top:1px solid #ffffff35;color:#d8eee0;font-size:10px;line-height:1.6}
+.scope-welcome-footnote svg{flex:none}
+.scope-welcome-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.scope-welcome-feature-grid .app-card{display:flex;flex-direction:column;gap:10px}
+.scope-welcome-feature-grid svg{color:#087447}
+.scope-welcome-feature-grid h2{margin:0;color:#294c38;font-size:14px}
+.scope-welcome-feature-grid p{margin:0;color:#718579;font-size:11px;line-height:1.7}
+.scope-welcome-role-link{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 4px;color:#718579;font-size:11px}
+.scope-welcome-role-link a{display:flex;align-items:center;gap:4px;color:#087447;font-weight:700;text-decoration:none}
+.scope-access-role-list{display:flex;flex-direction:column;gap:10px}
+.scope-access-role-list .app-card{display:flex;align-items:flex-start;gap:14px}
+.scope-access-role-list__number{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:#eaf7ee;color:#087447;font-size:12px;font-weight:800}
+.scope-access-role-list h2{margin:1px 0 6px;color:#294c38;font-size:14px}
+.scope-access-role-list p{margin:0;color:#718579;font-size:11px;line-height:1.7}
+.scope-access-security{display:flex;align-items:flex-start;gap:12px;margin-top:13px}
+.scope-access-security>svg{flex:none;color:#087447}
+.scope-access-security h2{margin:0 0 6px;color:#294c38;font-size:13px}
+.scope-access-security p{margin:0;color:#718579;font-size:11px;line-height:1.7}
+.scope-access-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:720px){.scope-welcome-feature-grid{grid-template-columns:1fr}.scope-welcome-role-link{align-items:flex-start;flex-direction:column}}
