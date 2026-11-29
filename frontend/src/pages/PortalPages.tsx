@@ -958,14 +958,15 @@ export function UnauthorizedPage() {
 
 
 export function SessionExpiredPage() {
+  const { sessionExpired } = useAuth();
   return <div className="portal-page scope-session-expired">
     <Card className="scope-system-status__card">
       <div className="scope-system-status__icon"><LockKeyhole size={27} /></div>
       <span className="portal-coming-soon">Sign-in required</span>
-      <h2>Your session needs to be renewed</h2>
-      <p>Sign in again to continue. After authentication, return to the page you intended to visit if it is still available.</p>
+      <h2>{sessionExpired ? 'Your session has expired' : 'Sign in to continue'}</h2>
+      <p>{sessionExpired ? 'Your session could not be renewed. Sign in again to continue using the portal.' : 'You need an authenticated university account to open this area.'}</p>
       <div className="scope-system-status__actions"><Link className="portal-button" to="/login">Go to sign in <ChevronRight size={16} /></Link><Link className="portal-button portal-button--secondary" to="/welcome">Portal overview</Link></div>
-      <p className="scope-system-status__note">This is a re-authentication destination. The current frontend does not yet detect inactivity or automatically redirect expired sessions here.</p>
+      <p className="scope-system-status__note">When a protected API request returns an expired-session response, the client attempts one refresh using the secure refresh cookie. If renewal fails, this page is shown. Inactivity timeout is not inferred by the browser.</p>
     </Card>
   </div>;
 }
