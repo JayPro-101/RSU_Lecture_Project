@@ -232,7 +232,7 @@ The remaining reference pages are mapped below. This is a coverage audit, not a 
 | 62 | Branded 404 / registry search fallback | Generic 404 route exists; no registry search links/data |
 | 63 | Senate reviewer-access administration and reviewer directory | Admin route is a placeholder; backend has reviewer assignment data model but no reviewer administration controller/module |
 | 64 | Published feed empty state with official timetable fallback | Not implemented as a distinct published-feed empty state |
-| 65 | Backend/system error screen with trace reference and retry | Generic errors only; no dedicated system error route |
+| 65 | Backend/system error screen with trace reference and retry | Protected /system-status route provides an honest failure state, page retry and dashboard return; it does not invent a diagnostic reference |
 | 66 | My reports zero-state and verification explainer | Report-history page now includes explicit not-loaded state, search/status controls, status guide and new-report action; server records and detail links require report API |
 | 67 | Student-facing restricted-access explanation | Unauthorized route exists; needs reference-specific content and access request flow |
 | 68 | Registry sync/loading state | Not implemented as a dedicated sync state |
@@ -293,3 +293,10 @@ The protected `/help` route now provides searchable FAQ content, topic filters, 
 The FAQ content explains current feature limitations and avoids presenting disconnected timetable, report or notification services as operational. Feedback is not transmitted or persisted; the preview explicitly states that it remains in the browser view only.
 
 Backend/product requirements before launch: approve the FAQ content and official support contacts; provide a feedback submission endpoint, spam/rate limiting, privacy notice, retention policy and a clear response expectation. Do not collect passwords, verification codes or unnecessary sensitive personal information in feedback.
+
+
+## 14. System error and retry screen
+
+A protected `/system-status` route now provides a dedicated request-failure state, a page reload action and a return-to-dashboard link. It explicitly states that the operation has not been confirmed as successful and displays “Not provided by the server” when no diagnostic reference exists. It does not fabricate trace IDs, backend status or recovery results.
+
+The route is a reusable frontend destination for future error-boundary/API error handling. The application still needs a shared error boundary and agreed backend error/trace-reference contract before all runtime failures can be routed here automatically.
