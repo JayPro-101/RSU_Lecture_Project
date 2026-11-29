@@ -119,7 +119,8 @@ const LoginPage = () => {
         <div className="login-footer">
           New here? <Link to="/register">Create account</Link>
         </div>
-        <p className="login-footnote">Portal access is determined by your verified university account role.</p>
+        <p className="login-footnote">Portal access is determined by your verified university account role. <Link to="/access-guide">Learn about roles</Link></p>
+        <p className="login-footnote"><Link to="/welcome">Back to portal overview</Link></p>
       </div>
     </div>
   );
