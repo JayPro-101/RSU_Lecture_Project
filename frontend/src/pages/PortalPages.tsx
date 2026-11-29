@@ -366,7 +366,7 @@ export function ReportCreatePage() {
           </>}
           {step === 3 && <>
             <div className="portal-form-heading"><div className="portal-icon-tile"><ClipboardCheck size={20} /></div><div><h2>Final check</h2><p>Check the information before preparing the report preview.</p></div></div>
-            <div className="scope-review-card">
+            <div className="scope-duplicate-report-note"><AlertCircle size={17} /><p><strong>Check before creating another report</strong><br />Search My reports and the verified updates feed for the same course, date and change before continuing. Automatic duplicate detection and linking to an existing report are not available until the report API is implemented.</p><Link to="/my-reports">Check my reports <ChevronRight size={14} /></Link></div><div className="scope-review-card">
               <div><span>COURSE</span><strong>{course}</strong></div>
               <div><span>CHANGE TYPE</span><strong>{reportTypes.find(item => item.value === kind)?.label || kind}</strong></div>
               <div><span>DATE & TIME</span><strong>{date || 'Not provided'} {time}</strong></div>
@@ -573,6 +573,44 @@ export function ReportDetailPage() {
   </div>;
 }
 
+
+export function ReportCorrectionPage() {
+  const { reportId } = useParams();
+  const [correction, setCorrection] = useState('');
+  const [reason, setReason] = useState('');
+  const [preview, setPreview] = useState(false);
+  const [error, setError] = useState('');
+  function prepareCorrection(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (reason.trim().length < 10 || correction.trim().length < 10) {
+      setError('Provide a clear reason and corrected information (at least 10 characters each).');
+      return;
+    }
+    setError('');
+    setPreview(true);
+  }
+  return <div className="portal-page scope-report-correction">
+    <PageHeader title="Correct report information" description="Prepare a correction for an existing report." actions={<Link className="portal-button portal-button--secondary" to={`/my-reports/${reportId}`}>Back to report</Link>} />
+    <PageNotice>The report correction API is not connected. This page cannot verify report ownership or status, submit a correction, or change an existing record.</PageNotice>
+    <Card>
+      <div className="scope-notification-id"><span>Requested report reference</span><strong>{reportId}</strong></div>
+      {preview ? <div className="scope-feedback-preview">
+        <h2>Correction preview prepared</h2>
+        <p>This text remains in the current page. The original report has not been changed.</p>
+        <div><span>Reason for correction</span><p>{reason}</p></div>
+        <div><span>Corrected information</span><p>{correction}</p></div>
+        <div className="scope-feedback-actions"><button className="portal-button portal-button--secondary" type="button" onClick={() => setPreview(false)}>Edit correction</button><Link className="portal-button" to={`/my-reports/${reportId}`}>Return to report</Link></div>
+      </div> : <form className="portal-form" onSubmit={prepareCorrection}>
+        <label>Why does this report need correction?<textarea rows={3} maxLength={500} value={reason} onChange={event => setReason(event.target.value)} placeholder="Explain what was inaccurate or incomplete." required /></label>
+        <label>Correct information<textarea rows={5} maxLength={1500} value={correction} onChange={event => setCorrection(event.target.value)} placeholder="Enter the corrected details and any relevant context." required /></label>
+        <div className="scope-feedback-meta"><span>{reason.length}/500 reason characters</span><span>{correction.length}/1500 correction characters</span></div>
+        {error && <div className="portal-inline-feedback portal-inline-feedback--error" role="alert">{error}</div>}
+        <button className="portal-button" type="submit">Prepare correction preview</button>
+      </form>}
+    </Card>
+  </div>;
+}
+
 export function ReportClarificationPage() {
   const { reportId } = useParams();
   const [reply, setReply] = useState('');
@@ -636,6 +674,24 @@ export function UpdatesPage() {
     <div className="scope-updates-count"><strong>Verified update feed</strong><span>Live university data not connected</span></div>
     <Card><EmptyPanel icon={ShieldCheck} title="No verified updates loaded" description={query ? 'No search results can be returned until the official timetable publication API is connected.' : 'Published venue changes, time changes, cancellations and notices will appear here after the backend publication feed is available.'} action={<Link className="portal-text-link" to="/lectures">View lecture schedule <ChevronRight size={16} /></Link>} /></Card>
     <PageNotice>Filters and search are presentation controls only until the publication API supports these query parameters. No unverified student reports are displayed as official updates.</PageNotice>
+  </div>;
+}
+
+
+export function UpdateDetailPage() {
+  const { updateId } = useParams();
+  return <div className="portal-page scope-update-detail">
+    <PageHeader title="Verified update detail" description="Review the official change record and its verification information." actions={<Link className="portal-button portal-button--secondary" to="/updates"><ShieldCheck size={16} /> All updates</Link>} />
+    <PageNotice>The publication detail service is not connected. This reference does not prove that an update exists, is current or is still in effect.</PageNotice>
+    <Card>
+      <div className="scope-notification-id"><span>Requested update reference</span><strong>{updateId}</strong></div>
+      <EmptyPanel icon={ShieldCheck} title="Official update not loaded" description="The authenticated publication service must return the approved change, affected course, effective date, source, reviewer record and current publication state." />
+    </Card>
+    <Card className="scope-notification-detail__sections">
+      <h2>Official record requirements</h2>
+      <ul><li>Original timetable value and approved replacement</li><li>Affected course, venue and effective date/time</li><li>Publication timestamp and current status</li><li>Authorised verification and audit reference</li><li>Retraction or superseding notice, if applicable</li></ul>
+      <p>Do not rely on screenshots or student reports as a replacement for the university's official timetable.</p>
+    </Card>
   </div>;
 }
 
@@ -808,6 +864,7 @@ export function ReviewDetailPage() {
     <PageHeader title="Review report" description="Verify the submitted information and record a review recommendation." />
     <PageNotice>This screen is a local review-workspace preview. It does not load evidence or submit a decision. Approval, rejection and publication must be enforced by the backend.</PageNotice>
     <Card><EmptyPanel icon={FileText} title="No report selected" description="A report reference and its authorised record must be loaded from the review API before a decision can be made." action={<Link className="portal-text-link" to="/reviewer/queue">Return to review queue <ChevronRight size={16} /></Link>} /></Card>
+    <Card><div className="scope-manual-review-note"><ShieldCheck size={18} /><div><strong>Human review remains the authority</strong><p>Automated or AI-assisted verification is not connected. If an automated check is unavailable, the report must remain pending for an authorised human reviewer; no automatic approval or rejection should occur.</p></div></div></Card>
     <Card className="portal-form-card scope-review-decision">
       <div className="scope-review-section-heading"><div><h2>Review checklist</h2><p>Use this checklist when a report is loaded</p></div><span className="portal-coming-soon">Local preview</span></div>
       <div className="scope-review-checklist">
@@ -898,3 +955,18 @@ export function SystemStatusPage() {
 export function UnauthorizedPage() {
   return <div className="portal-page"><PageHeader title="Access restricted" description="Your account does not have permission to open this workspace." /><Card><EmptyPanel icon={LockKeyhole} title="Authorised access required" description="Reviewer and administration tools are available only to accounts with the corresponding server-assigned role." action={<Link className="portal-text-link" to="/dashboard">Return to student dashboard <ChevronRight size={16} /></Link>} /></Card></div>;
 }
+
+
+export function SessionExpiredPage() {
+  return <div className="portal-page scope-session-expired">
+    <Card className="scope-system-status__card">
+      <div className="scope-system-status__icon"><LockKeyhole size={27} /></div>
+      <span className="portal-coming-soon">Sign-in required</span>
+      <h2>Your session needs to be renewed</h2>
+      <p>Sign in again to continue. After authentication, return to the page you intended to visit if it is still available.</p>
+      <div className="scope-system-status__actions"><Link className="portal-button" to="/login">Go to sign in <ChevronRight size={16} /></Link><Link className="portal-button portal-button--secondary" to="/welcome">Portal overview</Link></div>
+      <p className="scope-system-status__note">This is a re-authentication destination. The current frontend does not yet detect inactivity or automatically redirect expired sessions here.</p>
+    </Card>
+  </div>;
+}
+
