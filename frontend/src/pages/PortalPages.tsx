@@ -34,15 +34,23 @@ function SearchBar({ value, onChange, placeholder }: {
 }
 
 export function SearchPage() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get('query') || '');
   const [category, setCategory] = useState('all');
-
+  const suggestions = ['CSC 201', 'MTH 101', 'Computer Engineering', 'Lecture Theatre 4'];
+  useEffect(() => {
+    setQuery(searchParams.get('query') || '');
+  }, [searchParams]);
+  function applySuggestion(value: string) {
+    setQuery(value);
+    setSearchParams(value ? { query: value } : {});
+  }
   return <div className="portal-page scope-search-page">
     <PageHeader title="Find your next class" description="Search courses, lecturers and campus teaching venues." />
     <Card className="scope-search-hero">
-      <label className="portal-search"><Search size={19} /><input autoFocus value={query} onChange={event => setQuery(event.target.value)} placeholder="Course code, title, lecturer or hall..." /></label>
-      <div className="scope-search-hints"><span>Try a course code</span><span>CSC 201</span><span>LT 4</span><span>Lecturer surname</span></div>
+      <label className="portal-search"><Search size={19} /><input value={query} onChange={event => setQuery(event.target.value)} onKeyDown={event => { if (event.key === 'Enter') setSearchParams(query.trim() ? { query: query.trim() } : {}); }} placeholder="Course code, title, lecturer or hall..." /></label>
+      <div className="scope-search-hints"><span>Suggested searches</span>{suggestions.map(item => <button type="button" key={item} onClick={() => applySuggestion(item)}>{item}</button>)}</div>
+      <div className="scope-search-actions"><button type="button" className="portal-button" onClick={() => setSearchParams(query.trim() ? { query: query.trim() } : {})}><Search size={16} /> Search directory</button>{query && <button type="button" className="portal-button portal-button--secondary" onClick={() => { setQuery(''); setSearchParams({}); }}>Clear search</button>}</div>
     </Card>
     <div className="scope-search-tabs">
       {[
@@ -52,9 +60,11 @@ export function SearchPage() {
         ['venues', 'Venues'],
       ].map(([key, label]) => <button type="button" key={key} className={category === key ? 'is-active' : ''} onClick={() => setCategory(key)}>{label}</button>)}
     </div>
-    <div className="scope-search-result-heading"><strong>{query.trim() ? 'Matching university records' : 'Search RSU records'}</strong><span>Verified directory unavailable</span></div>
-    <Card><EmptyPanel icon={Search} title={query.trim() ? 'Search results are not connected' : 'Start with a course, lecturer or venue'} description={query.trim() ? 'Your search term is ready. Matching courses, staff and venue records will appear after the academic directory API is connected.' : 'Search by course code (for example CSC 201), course title, lecturer surname or venue name.'} /></Card>
-    <div className="scope-search-trust"><ShieldCheck size={17} /><p>Official results will be sourced from the university academic directory and verified timetable service. No sample records are presented as real RSU data.</p></div>
+    <div className="scope-search-result-heading"><strong>{query.trim() ? 'Matching university records' : 'Search RSU records'}</strong><span>{category === 'all' ? 'All categories' : category} · Directory unavailable</span></div>
+    <Card>
+      <EmptyPanel icon={Search} title={query.trim() ? 'No live results available' : 'Start with a course, lecturer or venue'} description={query.trim() ? 'Your search is ready, but the academic directory API is not connected. No result count or university record can be confirmed yet.' : 'Search by course code, course title, lecturer surname or venue name. Try one of the suggested searches above.'} action={query.trim() ? <button type="button" className="portal-button portal-button--secondary" onClick={() => { setQuery(''); setSearchParams({}); }}>Clear search</button> : undefined} />
+    </Card>
+    <div className="scope-search-trust"><ShieldCheck size={17} /><p>Official results will be sourced from the university academic directory and verified timetable service. Suggestions are search examples, not confirmed course or venue records.</p></div>
   </div>;
 }
 
@@ -801,6 +811,34 @@ export function AdminReviewersPage() {
   </div>;
 }
 
+
+
+export function OfflineAccessPage() {
+  const [isOnline, setIsOnline] = useState(typeof navigator === 'undefined' ? true : navigator.onLine);
+  useEffect(() => {
+    const update = () => setIsOnline(navigator.onLine);
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => {
+      window.removeEventListener('online', update);
+      window.removeEventListener('offline', update);
+    };
+  }, []);
+  return <div className="portal-page scope-offline-page">
+    <PageHeader title="Connection status" description="Check connectivity and access the timetable when online." />
+    <Card className="scope-offline-card">
+      <div className={`scope-offline-card__icon ${isOnline ? 'is-online' : 'is-offline'}`}>{isOnline ? <CheckCircle2 size={27} /> : <WifiOff size={27} />}</div>
+      <span className={`scope-offline-card__status ${isOnline ? 'is-online' : 'is-offline'}`}>{isOnline ? 'Browser reports online' : 'No network connection detected'}</span>
+      <h2>{isOnline ? 'Connection is available' : 'You appear to be offline'}</h2>
+      <p>{isOnline ? 'Your browser currently reports an active network connection. The timetable still requires the university data service.' : 'Reconnect to the internet, then retry the portal. This version does not keep an encrypted offline timetable cache.'}</p>
+      <div className="scope-offline-card__actions">
+        <button type="button" className="portal-button" onClick={() => window.location.reload()}>Check again <ChevronRight size={16} /></button>
+        <Link to="/lectures" className="portal-button portal-button--secondary">Open timetable</Link>
+      </div>
+      <div className="scope-offline-card__limitation"><LockKeyhole size={16} /><span>Saved timetable access is not available yet. Do not rely on this screen as an offline copy of your lecture schedule.</span></div>
+    </Card>
+  </div>;
+}
 
 export function SystemStatusPage() {
   return <div className="portal-page scope-system-status">
