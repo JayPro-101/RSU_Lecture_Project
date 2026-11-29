@@ -1,4 +1,4 @@
-import { api, setApiAccessToken } from './api';
+import { api, getApiAccessToken, setApiAccessToken } from './api';
 import type { AccountStatus, UserRole } from '../types';
 
 export interface AuthUser {
@@ -29,20 +29,17 @@ interface RefreshData {
   expiresIn: number;
 }
 
-let accessToken: string | null = null;
-
 function updateAccessToken(token: string | null): void {
-  accessToken = token;
   setApiAccessToken(token);
 }
 
 export const authService = {
   getAccessToken(): string | null {
-    return accessToken;
+    return getApiAccessToken();
   },
 
   isAuthenticated(): boolean {
-    return accessToken !== null;
+    return getApiAccessToken() !== null;
   },
 
   async register(payload: {
@@ -91,7 +88,7 @@ export const authService = {
       }
 
       updateAccessToken(response.data.accessToken);
-      return accessToken as string;
+      return getApiAccessToken() as string;
     } catch (error) {
       updateAccessToken(null);
       throw error;
@@ -99,7 +96,7 @@ export const authService = {
   },
 
   async getCurrentUser(): Promise<AuthUser> {
-    if (!accessToken) {
+    if (!getApiAccessToken()) {
       throw new Error('No active access token.');
     }
 
