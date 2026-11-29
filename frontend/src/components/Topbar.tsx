@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import {
@@ -24,8 +23,14 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
 
   const handleLogout = async () => {
     setProfileOpen(false);
-    await logout();
-    navigate('/login', { replace: true });
+
+    try {
+      await logout();
+    } catch {
+      // AuthProvider clears local credentials even when the API is offline.
+    } finally {
+      navigate('/login', { replace: true });
+    }
   };
 
   return (
@@ -104,11 +109,11 @@ export default function Topbar({ onMenuClick }: TopbarProps) {
                   role="menuitem"
                   onClick={() => {
                     setProfileOpen(false);
-                    navigate('/settings');
+                    navigate('/profile');
                   }}
                 >
                   <UserRound size={17} />
-                  Account
+                  My profile
                 </button>
 
                 <button

@@ -46,8 +46,8 @@
   height: 38px;
   align-items: center;
   justify-content: center;
-  color: #526079;
-  background: #f3f5fa;
+  color: #536f60;
+  background: #f1f7f3;
   border: none;
   border-radius: 9px;
   cursor: pointer;
@@ -59,15 +59,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #69748a;
-  background: #f5f6fa;
+  color: #61796b;
+  background: #f1f7f3;
   border-radius: 10px;
   text-decoration: none;
 }
 
 .topbar__notification:hover {
-  color: #344b96;
-  background: #edf0fb;
+  color: #006341;
+  background: #e5f5e9;
 }
 
 .topbar__profile-wrapper {
@@ -87,7 +87,7 @@
 }
 
 .topbar__profile:hover {
-  background: #f5f6fa;
+  background: #f1f7f3;
 }
 
 .topbar__profile-name {
@@ -158,7 +158,7 @@
   align-items: center;
   gap: 10px;
   padding: 0 11px;
-  color: #526079;
+  color: #536f60;
   background: transparent;
   border: none;
   border-radius: 8px;
@@ -172,7 +172,7 @@
 
 .topbar__dropdown a:hover,
 .topbar__dropdown > button:hover {
-  color: #344b96;
+  color: #006341;
   background: #f3f5fb;
 }
 

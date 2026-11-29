@@ -28,7 +28,7 @@
   justify-content: center;
   flex-shrink: 0;
   color: #ffffff;
-  background: #344b96;
+  background: #006341;
   border-radius: 12px;
 }
 
@@ -94,13 +94,13 @@
 }
 
 .sidebar__link:hover {
-  color: #344b96;
-  background: #f3f5fb;
+  color: #006341;
+  background: #f0f8f2;
 }
 
 .sidebar__link--active {
-  color: #344b96;
-  background: #edf0fb;
+  color: #006341;
+  background: #e5f5e9;
   font-weight: 800;
 }
 

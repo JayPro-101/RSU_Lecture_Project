@@ -1,4 +1,3 @@
-
 import {
   createContext,
   useCallback,
@@ -14,7 +13,8 @@ interface AuthContextType {
   user: AuthUser | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  login: (email: string, password: string) => Promise<void>;
+  sessionExpired: boolean;
+  login: (email: string, password: string) => Promise<AuthUser>;
   register: (
     email: string,
     displayName: string,
@@ -33,14 +33,21 @@ interface AuthProviderProps {
 export function AuthProvider({ children }: AuthProviderProps) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [sessionExpired, setSessionExpired] = useState(false);
 
   const refreshUser = useCallback(async () => {
-    const token = await authService.refresh();
+    await authService.refresh();
+    const currentUser = await authService.getCurrentUser();
+    setUser(currentUser);
+  }, []);
 
-    if (token) {
-      const currentUser = await authService.getCurrentUser();
-      setUser(currentUser);
-    }
+  useEffect(() => {
+    const handleSessionExpired = () => {
+      setUser(null);
+      setSessionExpired(true);
+    };
+    window.addEventListener('scope:auth-expired', handleSessionExpired);
+    return () => window.removeEventListener('scope:auth-expired', handleSessionExpired);
   }, []);
 
   useEffect(() => {
@@ -67,13 +74,15 @@ export function AuthProvider({ children }: AuthProviderProps) {
     };
   }, [refreshUser]);
 
-  const login = async (email: string, password: string) => {
+  const login = async (email: string, password: string): Promise<AuthUser> => {
     const authenticatedUser = await authService.login({
       email,
       password,
     });
 
     setUser(authenticatedUser);
+    setSessionExpired(false);
+    return authenticatedUser;
   };
 
   const register = async (
@@ -89,8 +98,12 @@ export function AuthProvider({ children }: AuthProviderProps) {
   };
 
   const logout = async () => {
-    await authService.logout();
-    setUser(null);
+    try {
+      await authService.logout();
+    } finally {
+      // Clear the local session even if the network request fails.
+      setUser(null);
+    }
   };
 
   return (
@@ -98,6 +111,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       value={{
         user,
         isAuthenticated: Boolean(user),
+        sessionExpired,
         isLoading,
         login,
         register,

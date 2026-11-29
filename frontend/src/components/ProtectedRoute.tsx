@@ -10,7 +10,7 @@ interface ProtectedRouteProps {
 export default function ProtectedRoute({
   allowedRoles,
 }: ProtectedRouteProps) {
-  const { user, isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated, isLoading, sessionExpired } = useAuth();
   const location = useLocation();
 
   if (isLoading) {
@@ -25,7 +25,7 @@ export default function ProtectedRoute({
   if (!isAuthenticated || !user) {
     return (
       <Navigate
-        to="/login"
+        to={sessionExpired ? "/session-expired" : "/login"}
         replace
         state={{ from: location }}
       />
