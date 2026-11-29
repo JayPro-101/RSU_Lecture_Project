@@ -191,12 +191,12 @@ This visual audit reviewed all 78 pages of the PDF. “Partial” means the rout
 
 | SCOPE PDF page(s) | Reference screen | Current frontend state |
 |---|---|---|
-| 1–3 | Product intro / landing / account-type choice | Not implemented as a dedicated public flow |
+| 1–3 | Product intro / landing / account-type choice | Public /welcome landing page now explains the portal and links to student registration/sign-in; faculty/staff role guidance is provided on /access-guide. A separate account-type registration flow is not implemented because the current backend registers a single user contract |
 | 4 | Student registration with academic identity | Registration exists; matric/faculty/department/level are disabled pending backend support |
 | 5 | Six-digit email verification | Token-link verification exists; OTP screen is not implemented because backend accepts a token |
 | 6 | Student / faculty reviewer sign-in | Login exists with portal selector; matric-ID sign-in and staff access-token field are not supported by current backend |
 | 7–9 | Forgot password / reset password | Routes and auth calls exist; visual details need comparison against the PDF |
-| 10 | Role and access explanation | Not implemented as a dedicated screen |
+| 10 | Role and access explanation | Public /access-guide page explains Student, Student Moderator, Academic Representative and Platform Administrator roles and server-enforced permission boundaries |
 | 11 | Student home dashboard | Partial: green theme, summary, verified-change area and navigation exist; timetable/report data are empty states |
 | 12–13 | Verified update feed and update-card variants | Dedicated student feed screen and filters exist; update cards/data remain unavailable without publication API |
 | 14 | Full lecture-update detail | Not implemented; no update-detail endpoint |
@@ -307,3 +307,10 @@ The route is a reusable frontend destination for future error-boundary/API error
 The academic search page now offers selectable example queries, an explicit search action, clear-search action and a no-live-results state. Search examples are labelled as examples, not verified RSU courses or venues. Search remains disconnected until the academic directory endpoint is agreed and implemented.
 
 A protected `/offline` route now listens for browser `online` and `offline` events, reports the current browser connectivity state, offers a page retry and links to the timetable. It explicitly states that no saved timetable cache or encrypted offline access is implemented. Do not treat browser connectivity as proof that the university API is available.
+
+
+## 16. Public introduction and role/access guide
+
+The root route now opens a public portal introduction at `/welcome`, with links to registration, sign-in and role guidance. The `/access-guide` page explains the intended responsibilities and permission boundaries for the four backend roles. The login page links to the guide and back to the portal overview.
+
+This does not add account-type registration or grant reviewer privileges. The current backend registration DTO creates a standard account and role assignment remains a server-side administrative process. The public landing copy identifies the portal's intended functions without claiming disconnected services are live.
