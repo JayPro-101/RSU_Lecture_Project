@@ -259,3 +259,26 @@
 .scope-system-status__actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
 .scope-system-status__note{padding-top:12px;border-top:1px solid #edf2ee}
 @media(max-width:600px){.scope-system-status__card{padding:24px 16px}.scope-system-status__actions{width:100%;flex-direction:column}.scope-system-status__actions>*{justify-content:center}}
+
+
+/* Search suggestions and honest no-results state */
+.scope-search-hints button{padding:5px 9px;border:1px solid #dce9df;border-radius:18px;background:#f7fbf8;color:#397252;font:inherit;font-size:10px;cursor:pointer}
+.scope-search-actions{display:flex;gap:8px;flex-wrap:wrap}
+.scope-search-result-heading span{text-transform:capitalize}
+.scope-search-trust p{line-height:1.65}
+
+/* Connection-lost / offline access state */
+.scope-offline-page{max-width:760px;margin:0 auto;width:100%}
+.scope-offline-card{display:flex;align-items:center;flex-direction:column;gap:13px;padding:34px 24px;text-align:center}
+.scope-offline-card__icon{display:grid;place-items:center;width:60px;height:60px;border-radius:18px}
+.scope-offline-card__icon.is-online{background:#eaf7ee;color:#087447}
+.scope-offline-card__icon.is-offline{background:#fff3e8;color:#a86620}
+.scope-offline-card__status{font-size:11px;font-weight:700}
+.scope-offline-card__status.is-online{color:#087447}
+.scope-offline-card__status.is-offline{color:#a86620}
+.scope-offline-card h2{margin:0;color:#183126;font-size:20px}
+.scope-offline-card>p{max-width:480px;margin:0;color:#718579;font-size:12px;line-height:1.7}
+.scope-offline-card__actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.scope-offline-card__limitation{display:flex;align-items:flex-start;gap:9px;max-width:500px;padding:13px;border:1px solid #e5ede7;border-radius:10px;background:#fafcfb;color:#718579;text-align:left;font-size:10px;line-height:1.6}
+.scope-offline-card__limitation svg{flex:none;color:#6d8b78}
+@media(max-width:600px){.scope-offline-card{padding:24px 16px}.scope-offline-card__actions{width:100%;flex-direction:column}.scope-offline-card__actions>*{justify-content:center}}
