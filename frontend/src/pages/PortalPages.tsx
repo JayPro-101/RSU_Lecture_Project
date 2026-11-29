@@ -378,6 +378,85 @@ export function NotificationDetailPage() {
     </Card>
   </div>;
 }
+
+export function HelpCentrePage() {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('all');
+  const [openQuestion, setOpenQuestion] = useState<number | null>(0);
+  const faqs = [
+    { category: 'account', question: 'How do I create an RSU Portal account?', answer: 'Use the registration page with an email address you can access. Follow the verification instructions sent by the authentication service before signing in.' },
+    { category: 'account', question: 'I cannot sign in. What should I check?', answer: 'Check that your email and password are correct, confirm your email address if required, and use Forgot password if you cannot remember your password. Never share your password or verification token with another person.' },
+    { category: 'timetable', question: 'Why is my lecture timetable empty?', answer: 'The timetable interface is ready, but the university timetable data service has not yet been connected. An empty preview does not mean that no lectures are scheduled.' },
+    { category: 'timetable', question: 'How can I report a lecture change?', answer: 'Open Reports, choose the type of change, add the course and details, then review the information. The current frontend prepares a local preview only; it does not submit a report to the university.' },
+    { category: 'reports', question: 'When does a reported change become official?', answer: 'A report must be checked by an authorised reviewer and published through the university process. Submitting a report must never be treated as an official timetable change.' },
+    { category: 'reports', question: 'Where can I follow a report?', answer: 'The My reports screen is designed for report history and status. It will show account records after the report API is connected.' },
+    { category: 'notifications', question: 'Why can I not see my notifications?', answer: 'The notification service is not connected yet. The current screen deliberately avoids showing invented alerts or unread counts.' },
+    { category: 'privacy', question: 'Who can review or publish reports?', answer: 'Review access must be assigned by the platform and enforced by the backend. A reviewer role does not automatically grant permission to publish updates or manage other reviewers.' },
+  ];
+  const categories = [{ value: 'all', label: 'All topics' }, { value: 'account', label: 'Account' }, { value: 'timetable', label: 'Timetable' }, { value: 'reports', label: 'Reports' }, { value: 'notifications', label: 'Notifications' }, { value: 'privacy', label: 'Privacy & access' }];
+  const filtered = faqs.filter(item => (category === 'all' || item.category === category) && (!query.trim() || (item.question + ' ' + item.answer).toLowerCase().includes(query.trim().toLowerCase())));
+  return <div className="portal-page scope-help-centre">
+    <PageHeader title="Help centre" description="Guidance for using the RSU Lecture Information Portal." actions={<Link className="portal-button portal-button--secondary" to="/feedback"><MessageSquare size={16} /> Send feedback</Link>} />
+    <PageNotice>These help articles explain the current portal experience. Some features are still awaiting university backend services and are labelled accordingly.</PageNotice>
+    <Card className="scope-help-search">
+      <label className="portal-search"><Search size={18} /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search help articles and common questions" /></label>
+      <div className="scope-help-categories" aria-label="Filter help topics">
+        {categories.map(item => <button type="button" key={item.value} className={category === item.value ? 'is-active' : ''} onClick={() => setCategory(item.value)}>{item.label}</button>)}
+      </div>
+    </Card>
+    <div className="scope-help-heading"><div><h2>Frequently asked questions</h2><p>{filtered.length} {filtered.length === 1 ? 'answer' : 'answers'} in this view</p></div><span className="portal-coming-soon">Help guide</span></div>
+    {filtered.length ? <div className="scope-help-faq-list">{filtered.map((item, index) => <Card key={item.question} className="scope-help-faq">
+      <button type="button" aria-expanded={openQuestion === index} onClick={() => setOpenQuestion(openQuestion === index ? null : index)}>
+        <span>{item.question}</span><ChevronRight size={18} className={openQuestion === index ? 'is-open' : ''} />
+      </button>
+      {openQuestion === index && <p>{item.answer}</p>}
+    </Card>)}</div> : <Card><EmptyPanel icon={Search} title="No matching help articles" description="Try another search phrase or choose a different topic." action={<button type="button" className="portal-button portal-button--secondary" onClick={() => { setQuery(''); setCategory('all'); }}>Clear search</button>} /></Card>}
+    <div className="scope-help-contact-grid">
+      <Card><div className="portal-icon-tile"><BookOpen size={19} /></div><h3>Explore the portal</h3><p>Open the timetable, report centre and notification pages to see which features are currently available.</p><Link className="portal-text-link" to="/dashboard">Go to dashboard <ChevronRight size={15} /></Link></Card>
+      <Card><div className="portal-icon-tile"><MessageSquare size={19} /></div><h3>Share feedback</h3><p>Tell the project team what is confusing, missing or difficult to use.</p><Link className="portal-text-link" to="/feedback">Open feedback form <ChevronRight size={15} /></Link></Card>
+      <Card><div className="portal-icon-tile"><ShieldCheck size={19} /></div><h3>Account safety</h3><p>Use only official university channels for account assistance. Do not share passwords or verification codes.</p><Link className="portal-text-link" to="/settings">Review settings <ChevronRight size={15} /></Link></Card>
+    </div>
+  </div>;
+}
+
+export function FeedbackPage() {
+  const [category, setCategory] = useState('usability');
+  const [message, setMessage] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
+  function prepareFeedback(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (message.trim().length < 15) {
+      setError('Please provide at least 15 characters so the feedback is useful.');
+      return;
+    }
+    setError('');
+    setSubmitted(true);
+  }
+  return <div className="portal-page scope-feedback-page">
+    <PageHeader title="Student feedback" description="Help improve the clarity, accessibility and usefulness of the portal." actions={<Link className="portal-button portal-button--secondary" to="/help"><CircleHelp size={16} /> Help centre</Link>} />
+    <PageNotice>This form prepares a local preview only. Feedback is not transmitted, stored or reviewed until a feedback API and privacy notice are provided.</PageNotice>
+    <Card className="scope-feedback-card">
+      {submitted ? <div className="scope-feedback-preview">
+        <div className="portal-success-icon"><CheckCircle2 size={24} /></div>
+        <h2>Feedback preview prepared</h2>
+        <p>Your text remains in this page only. Nothing has been sent to RSU or stored on a server.</p>
+        <div><span>Topic</span><strong>{category.replaceAll('_', ' ')}</strong></div>
+        <div><span>Your feedback</span><p>{message}</p></div>
+        <div className="scope-feedback-actions"><button type="button" className="portal-button portal-button--secondary" onClick={() => setSubmitted(false)}>Edit feedback</button><button type="button" className="portal-button" onClick={() => { setMessage(''); setCategory('usability'); setSubmitted(false); }}>Clear preview</button></div>
+      </div> : <form className="portal-form" onSubmit={prepareFeedback}>
+        <div className="portal-form-heading"><div className="portal-icon-tile"><MessageSquare size={20} /></div><div><h2>What would you like us to improve?</h2><p>Do not include passwords, verification codes or sensitive personal information.</p></div></div>
+        <label>Feedback topic<select value={category} onChange={event => setCategory(event.target.value)}><option value="usability">Ease of use</option><option value="accessibility">Accessibility</option><option value="timetable">Timetable and venue information</option><option value="reports">Report process</option><option value="notifications">Notifications</option><option value="bug_report">Something is not working</option><option value="other">Other suggestion</option></select></label>
+        <label>Your feedback<textarea rows={7} maxLength={2000} value={message} onChange={event => { setMessage(event.target.value); setError(''); }} placeholder="Describe what happened, what you expected, or what would make the portal easier to use." required /></label>
+        <div className="scope-feedback-meta"><span>{message.length}/2000 characters</span><span>Minimum 15 characters</span></div>
+        {error && <div className="portal-inline-feedback portal-inline-feedback--error" role="alert">{error}</div>}
+        <button className="portal-button" type="submit" disabled={message.trim().length < 15}><MessageSquare size={16} /> Prepare feedback preview</button>
+      </form>}
+    </Card>
+    <PageNotice>For urgent account-access issues, use the university's official ICT support channel. This prototype is not an emergency or security-incident reporting service.</PageNotice>
+  </div>;
+}
+
 export function MyReportsPage() {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('all');
