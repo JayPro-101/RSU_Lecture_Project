@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router';
 import {
   LayoutDashboard, CalendarDays, MapPin, FileText, Bell, Settings, Rss, Search,
-  GraduationCap, UserRound, ShieldCheck, Users, X,
+  GraduationCap, UserRound, ShieldCheck, Users, X, CircleHelp,
 } from 'lucide-react';
 import { useAuth } from '../services/auth-context';
 
@@ -20,6 +20,7 @@ export default function Sidebar({ isOpen = false, onClose }: SidebarProps) {
     { label: 'Venues', path: '/venues', icon: MapPin },
     { label: 'Reports', path: '/reports', icon: FileText },
     { label: 'Notifications', path: '/notifications', icon: Bell },
+    { label: 'Help Centre', path: '/help', icon: CircleHelp },
     { label: 'My Profile', path: '/profile', icon: UserRound },
     ...(['STUDENT_MODERATOR', 'ACADEMIC_REPRESENTATIVE', 'PLATFORM_ADMIN'].includes(user?.role || '')
       ? [
