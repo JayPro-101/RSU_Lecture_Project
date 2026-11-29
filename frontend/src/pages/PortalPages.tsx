@@ -801,6 +801,25 @@ export function AdminReviewersPage() {
   </div>;
 }
 
+
+export function SystemStatusPage() {
+  return <div className="portal-page scope-system-status">
+    <PageHeader title="Service status" description="The portal could not complete the requested operation." />
+    <Card className="scope-system-status__card">
+      <div className="scope-system-status__icon"><AlertCircle size={27} /></div>
+      <span className="portal-coming-soon">Request not completed</span>
+      <h2>Something went wrong</h2>
+      <p>The page or service may be temporarily unavailable. Your action has not been confirmed as successful.</p>
+      <div className="scope-system-status__reference"><span>Diagnostic reference</span><strong>Not provided by the server</strong></div>
+      <div className="scope-system-status__actions">
+        <button className="portal-button" type="button" onClick={() => window.location.reload()}>Retry page <ChevronRight size={16} /></button>
+        <Link className="portal-button portal-button--secondary" to="/dashboard">Return to dashboard</Link>
+      </div>
+      <p className="scope-system-status__note">If the problem continues, contact the university's official ICT support channel and include any diagnostic reference shown by the server.</p>
+    </Card>
+  </div>;
+}
+
 export function UnauthorizedPage() {
   return <div className="portal-page"><PageHeader title="Access restricted" description="Your account does not have permission to open this workspace." /><Card><EmptyPanel icon={LockKeyhole} title="Authorised access required" description="Reviewer and administration tools are available only to accounts with the corresponding server-assigned role." action={<Link className="portal-text-link" to="/dashboard">Return to student dashboard <ChevronRight size={16} /></Link>} /></Card></div>;
 }
