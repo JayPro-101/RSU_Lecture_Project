@@ -546,7 +546,7 @@ export function ReportDetailPage() {
   const { reportId } = useParams();
 
   return <div className="portal-page scope-report-detail">
-    <PageHeader title="Report details" description="Review the information and verification history for a submitted report." actions={<Link className="portal-button portal-button--secondary" to="/my-reports"><ChevronRight size={16} /> Back to my reports</Link>} />
+    <PageHeader title="Report details" description="Review the information and verification history for a submitted report." actions={<><Link className="portal-button portal-button--secondary" to={`/my-reports/${reportId}/correction`}>Suggest correction</Link><Link className="portal-button portal-button--secondary" to="/my-reports"><ChevronRight size={16} /> Back to my reports</Link></>} />
     <PageNotice>The report-detail API is not available. The identifier in this URL is not proof that a matching report exists, and no report data or reviewer decision is being displayed.</PageNotice>
     <Card className="scope-report-detail__identity">
       <div className="scope-report-detail__icon"><FileText size={21} /></div>
