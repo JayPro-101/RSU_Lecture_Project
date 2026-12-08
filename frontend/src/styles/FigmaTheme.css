@@ -1,0 +1,50 @@
+:root{
+  --primary:#006341;
+  --primary-dark:#004b32;
+  --text-main:#183126;
+  --text-muted:#71877a;
+  --surface:#ffffff;
+  --background:#effaf2;
+  --border:#dceee3;
+  --success:#138454;
+  --danger:#c84a4a;
+}
+body{background:#effaf2;color:#183126}
+.dashboard-layout{background:#effaf2}
+.dashboard-content{max-width:1180px}
+.portal-page{gap:16px}
+.portal-notice{border-color:#f0d7b7;background:#fff8ed;color:#76541e}
+.portal-button{border-color:#006341;background:#006341}
+.portal-button:hover{border-color:#004b32;background:#004b32}
+.portal-button--secondary{border-color:#cfe6d7;background:#f5fbf6;color:#22533b}
+.portal-button--secondary:hover{background:#e8f6ec;color:#064d33}
+.portal-icon-tile,.portal-empty__icon{background:#e5f5ea;color:#006341}
+.portal-text-link{color:#006341}
+.portal-tabs button.is-active{border-bottom-color:#006341;color:#006341}
+.portal-search,.portal-select,.portal-form select{border-color:#dceee3;background:#f2faf4}
+.portal-form input,.portal-form textarea{border-color:#dceee3;background:#f5fbf6}
+.portal-form input:focus,.portal-form textarea:focus{border-color:#55a77c;box-shadow:0 0 0 3px #00634118}
+.portal-profile-hero{border-color:#dceee3;background:#fff}
+.portal-avatar{background:#e2f4e8;color:#006341}
+.portal-status{color:#138454}
+.portal-setting-row input{accent-color:#006341}
+.sidebar{border-right-color:#dceee3}
+.sidebar__logo{background:#006341}
+.sidebar__link:hover,.sidebar__link--active{color:#006341;background:#e8f6ec}
+.topbar{border-bottom-color:#dceee3}
+.topbar__notification{background:#eff8f1;color:#006341}
+.topbar__notification:hover{background:#e2f3e8;color:#004b32}
+.dashboard-stat-icon.blue,.dashboard-stat-icon.green,.dashboard-stat-icon.orange,.dashboard-stat-icon.purple{color:#006341;background:#e8f6ec}
+.dashboard-stat-card,.dashboard-section-card{border-color:#dceee3}
+.login-page,.register-page,.verify-page,.forgot-password-page,.reset-password-page,.resend-verification-page{background:#effaf2}
+.login-card,.register-card,.verify-card{border-color:#dceee3;box-shadow:0 10px 30px rgba(16,70,43,.08)}
+.login-brand-icon,.register-brand-icon{background:#006341}
+.login-form a,.register-form a,.login-footer a,.register-footer a{color:#006341}
+.login-form button[type=submit],.register-form button[type=submit]{background:#006341}
+.login-form button[type=submit]:hover,.register-form button[type=submit]:hover{background:#004b32}
+@media(max-width:900px){
+  body{background:#effaf2}
+  .dashboard-content{padding-top:14px}
+  .portal-page{gap:14px}
+  .portal-profile-hero{padding:16px}
+}

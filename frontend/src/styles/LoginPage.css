@@ -1,0 +1,135 @@
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: #f4f7fb;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px;
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.06);
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.login-brand-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  color: #ffffff;
+  background: #2563eb;
+  border-radius: 16px;
+}
+
+.login-brand h1 {
+  margin: 0;
+  color: #172033;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.login-brand p {
+  margin: 7px 0 0;
+  color: #8792a2;
+  font-size: 13px;
+}
+
+.login-heading {
+  margin-bottom: 24px;
+}
+
+.login-heading h2 {
+  margin: 0 0 7px;
+  color: #172033;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.login-heading p {
+  margin: 0;
+  color: #8792a2;
+  font-size: 13px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.login-forgot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -8px;
+}
+
+.login-forgot a,
+.login-footer a {
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-forgot a:hover,
+.login-footer a:hover {
+  text-decoration: underline;
+}
+
+.login-error {
+  padding: 12px 14px;
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.login-footer {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #edf0f4;
+  color: #8792a2;
+  text-align: center;
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 16px;
+  }
+
+  .login-card {
+    padding: 28px 22px;
+  }
+}
+
+.login-campus-banner{position:relative;display:flex;min-height:116px;flex-direction:column;justify-content:flex-end;gap:5px;overflow:hidden;padding:17px;border-radius:13px;background:linear-gradient(125deg,#0b6545 0%,#0a5039 48%,#173f32 100%);color:#fff}
+.login-campus-banner:before,.login-campus-banner:after{position:absolute;content:"";pointer-events:none}
+.login-campus-banner:before{width:210px;height:210px;right:-50px;top:-125px;border:1px solid #ffffff35;border-radius:50%;box-shadow:0 0 0 18px #ffffff0c,0 0 0 38px #ffffff0c}
+.login-campus-banner:after{width:130px;height:130px;right:20px;bottom:-95px;border:1px solid #ffffff30;border-radius:50%}
+.login-campus-banner__mark{display:grid;place-items:center;width:34px;height:34px;margin-bottom:7px;border:1px solid #ffffff40;border-radius:10px;background:#ffffff18}
+.login-campus-banner>span{font-size:8px;font-weight:800;letter-spacing:1.1px;color:#b8f0ce}
+.login-campus-banner>strong{font-size:13px;font-weight:700;letter-spacing:.1px}
+.login-role-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 20px;padding:4px;border-radius:11px;background:#e4f2e8}
+.login-role-switch button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:7px;border:0;border-radius:8px;background:transparent;color:#577063;font:inherit;font-size:11px;font-weight:650;cursor:pointer}
+.login-role-switch button.is-active{background:#fff;color:#006341;box-shadow:0 1px 4px #123d2615}
+.login-options{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 17px;color:#71877a;font-size:10px}
+.login-options a{color:#006341;font-weight:700}
+.login-footnote{margin:16px 0 0;color:#819387;text-align:center;font-size:9px;line-height:1.5}
+.login-form button[type=submit]{display:flex;align-items:center;justify-content:center;gap:7px}
+@media(max-width:520px){.login-campus-banner{min-height:104px}.login-role-switch button{font-size:10px}}
